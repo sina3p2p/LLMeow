@@ -153,12 +153,25 @@ class ImageLM:
         return pos.unsqueeze(0).expand(3, -1, -1) if self.rope_2d else pos
 
     # ------------------------------------------------------------------ core
-    def build_inputs(self, labels, codes=None):
-        B = labels.shape[0]
-        ids = torch.cat([self.prompt_ids[labels],
-                         torch.full((B, 1), self.img_start_id, device=self.device)], 1)
-        mask = torch.cat([self.prompt_mask[labels],
-                          torch.ones(B, 1, device=self.device, dtype=torch.long)], 1)
+    def encode_texts(self, texts):
+        """Any prompt texts -> left-padded (ids, mask). Used for free-text prompts
+        (prompts never seen in training, other languages, ...)."""
+        pad_id = self.tokenizer.pad_token_id
+        if pad_id is None:
+            pad_id = self.tokenizer.eos_token_id
+        enc = [self.tokenizer.encode(t, add_special_tokens=False) for t in texts]
+        n = max(len(e) for e in enc)
+        ids = torch.tensor([[pad_id] * (n - len(e)) + e for e in enc], device=self.device)
+        mask = torch.tensor([[0] * (n - len(e)) + [1] * len(e) for e in enc], device=self.device)
+        return ids, mask
+
+    def build_inputs(self, labels, codes=None, prompt_ids=None, prompt_mask=None):
+        """labels index the training prompts; or pass prompt_ids / prompt_mask directly."""
+        if prompt_ids is None:
+            prompt_ids, prompt_mask = self.prompt_ids[labels], self.prompt_mask[labels]
+        B = prompt_ids.shape[0]
+        ids = torch.cat([prompt_ids, torch.full((B, 1), self.img_start_id, device=self.device)], 1)
+        mask = torch.cat([prompt_mask, torch.ones(B, 1, device=self.device, dtype=torch.long)], 1)
         pos = self.prefix_positions(mask)
         if codes is not None:
             start = pos[..., -1] if not self.rope_2d else pos[0, :, -1]
@@ -184,14 +197,20 @@ class ImageLM:
         return F.cross_entropy(logits.float().reshape(-1, self.codebook), codes.reshape(-1))
 
     @torch.no_grad()
-    def generate(self, labels, cfg=4.0, temperature=1.0, top_k=0, on_token=None):
-        """labels: list of label indices -> codes (B, 256). KV cache + classifier-free guidance.
+    def generate(self, labels=None, cfg=4.0, temperature=1.0, top_k=0, on_token=None, prompts=None):
+        """labels: list of label indices, or prompts: list of any texts -> codes (B, 256).
+        KV cache + classifier-free guidance (the unconditional prompt is the training one).
         on_token(i, codes_so_far) is called after each token (for progress / videos)."""
         was_training = self.model.training
         self.model.eval()
-        B = len(labels)
-        lab = torch.tensor(list(labels) + [self.uncond_idx] * B, device=self.device)
-        ids, mask, pos = self.build_inputs(lab)
+        if prompts is not None:
+            B = len(prompts)
+            pids, pmask = self.encode_texts(list(prompts) + [self.uncond_prompt] * B)
+            ids, mask, pos = self.build_inputs(None, prompt_ids=pids, prompt_mask=pmask)
+        else:
+            B = len(labels)
+            lab = torch.tensor(list(labels) + [self.uncond_idx] * B, device=self.device)
+            ids, mask, pos = self.build_inputs(lab)
         start = pos[..., -1] if not self.rope_2d else pos[0, :, -1]
 
         with self.autocast():
