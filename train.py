@@ -4,6 +4,8 @@ Train a text LLM to generate images on the prepared token dataset.
 Settings: config.py (override any of them with environment variables).
 On Modal:
     modal run --detach modal_run.py --script train.py --env "RUN_NAME=qwen05b_v2 EPOCHS=5"
+    modal run --detach modal_run.py --script train.py --env \
+        "RUN_NAME=imnet_animals_2d DATA_PATH=/workspace/datasets/imagenet_animals.pt EPOCHS=2 EVAL_EVERY=2000 SAVE_EVERY=1000 VAL_IMAGES=2000"
 
 Outputs in <WORKSPACE>/runs/<RUN_NAME>/
     samples/            step_XXXXXX.png during training, final_<label>.png at the end
@@ -45,8 +47,28 @@ log(f"data: {len(data.train_codes)} train / {len(data.val_codes)} val sequences 
 vq = load_vq(DEVICE)
 log(f"Loading {Config.LLM_ID}...")
 lm = ImageLM(Config.LLM_ID, data.prompts, data.uncond_prompt, data.codebook, data.grid,
-             device=DEVICE, grad_checkpointing=bool(Config.GRAD_CHECKPOINTING))
-log(f"params: {lm.num_params() / 1e6:.0f}M | tied embeddings: {lm.tied_embeddings} | prompt length: {lm.p_len}")
+             device=DEVICE, grad_checkpointing=bool(Config.GRAD_CHECKPOINTING), rope_2d=bool(Config.ROPE_2D))
+log(f"params: {lm.num_params() / 1e6:.0f}M | tied embeddings: {lm.tied_embeddings} | "
+    f"prompt length: {lm.p_len} | 2D RoPE: {lm.rope_2d}")
+
+
+def showcase_labels(max_n=8):
+    """Labels used for sample images: SHOWCASE names that exist in this dataset, else evenly spaced."""
+    n = len(data.label_names)
+    if n <= max_n:
+        return list(range(n))
+    wanted = [w.strip() for w in Config.SHOWCASE.split(",") if w.strip()]
+    found = [data.label_names.index(w) for w in wanted if w in data.label_names]
+    rest = [int(i * n / max_n) for i in range(max_n)]
+    return (found + [i for i in rest if i not in found])[:max_n]
+
+
+if Config.COMPILE:
+    lm.compile_for_training()
+    log("torch.compile on: the first training steps (and the first eval) are slow while it compiles")
+
+SHOW = showcase_labels()
+log("showcase:", [data.label_names[i] for i in SHOW])
 
 opt = torch.optim.AdamW(lm.model.parameters(), lr=Config.LR,
                         weight_decay=Config.WEIGHT_DECAY, betas=(0.9, 0.95))
@@ -98,14 +120,16 @@ def write_metric(train_loss="", val_loss=""):
 @torch.no_grad()
 def val_loss():
     lm.model.eval()
-    losses = [lm.loss(data.val_codes[i:i + 100], data.val_labels[i:i + 100]).item()
-              for i in range(0, len(data.val_codes), 100)]
+    bs = Config.BATCH_SIZE  # same batch size as training -> no extra recompiles
+    n = len(data.val_codes) // bs * bs
+    losses = [lm.loss(data.val_codes[i:i + bs], data.val_labels[i:i + bs]).item()
+              for i in range(0, n, bs)]
     lm.model.train()
     return sum(losses) / len(losses)
 
 
 def sample(tag):
-    labels = list(range(len(data.prompts))) * 2
+    labels = SHOW * 2 if len(SHOW) <= 5 else SHOW
     save_row(vq.decode_codes(lm.generate(labels, cfg=Config.CFG_SCALE)),
              os.path.join(SAMPLES_DIR, f"{tag}.png"))
 
@@ -168,16 +192,17 @@ if v < best_val:
 lm.load_weights(best_path)   # use the best model, not the last one
 log(f"Loaded best model (val loss {best_val:.3f}) for final outputs")
 
-n = len(data.prompts)
-shares = copy_check(lm.generate([i % n for i in range(15)], cfg=Config.CFG_SCALE), data.train_codes)
+shares = copy_check(lm.generate([SHOW[i % len(SHOW)] for i in range(15)], cfg=Config.CFG_SCALE),
+                    data.train_codes)
 log("Copy check: closest training sequence shares " + ", ".join(f"{s:.0%}" for s in shares) +
     " of tokens (under ~20% = generating, over 50% = copying)")
 
 log("Generating final samples...")
-for cls, name in enumerate(data.label_names):
+for cls in SHOW:
+    name = data.label_names[cls].replace(" ", "_")
     save_row(vq.decode_codes(lm.generate([cls] * 8, cfg=Config.CFG_SCALE)),
              os.path.join(SAMPLES_DIR, f"final_{name}.png"))
 
-reveal_video(vq.decode_codes(lm.generate(list(range(min(n, 4))), cfg=Config.CFG_SCALE)),
+reveal_video(vq.decode_codes(lm.generate(SHOW[:4], cfg=Config.CFG_SCALE)),
              os.path.join(OUT_DIR, "drawing.mp4"), grid=data.grid)
 log("All done. Outputs in", OUT_DIR)

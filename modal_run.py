@@ -1,11 +1,14 @@
 """
 Run any script of this project on a Modal GPU. All project files must be in this folder.
 
-    # one time: build the dataset (kept on the Volume, reused by every run)
-    modal run --detach modal_run.py --script prepare_data.py
+    # one time: build a dataset (kept on the Volume, reused by every run)
+    modal run --detach modal_run.py --script prepare_data.py          # AFHQ + Oxford Pets
+    modal run --detach modal_run.py --script prepare_imagenet.py      # ImageNet animals (needs HF token)
 
     # training runs (settings via --env, see config.py)
     modal run --detach modal_run.py --script train.py --env "RUN_NAME=qwen05b_v2 EPOCHS=5"
+    modal run --detach modal_run.py --script train.py --env \
+        "RUN_NAME=imnet_animals_2d DATA_PATH=/workspace/datasets/imagenet_animals.pt EPOCHS=2 EVAL_EVERY=2000 SAVE_EVERY=1000 VAL_IMAGES=2000"
     modal run --detach modal_run.py --script train.py \
         --env "RUN_NAME=smol360_v2 LLM_ID=HuggingFaceTB/SmolLM2-360M EPOCHS=8"
 
@@ -26,7 +29,10 @@ import threading
 import modal
 
 FILES = ["config.py", "vq_model.py", "image_lm.py", "data.py", "media.py",
-         "prepare_data.py", "train.py", "generate.py"]
+         "prepare_data.py", "prepare_imagenet.py", "train.py", "generate.py"]
+
+# Hugging Face token (needed for ImageNet, which is gated). Create it once:
+#   modal secret create huggingface HF_TOKEN=hf_xxx
 
 app = modal.App("llm-image-gen")
 vol = modal.Volume.from_name("animal-ar", create_if_missing=True)
@@ -51,10 +57,11 @@ for f in FILES:
 @app.function(
     image=image,
     gpu="L40S",                       # "A100-80GB" for a bit more speed
-    cpu=4,                            # image decoding / cropping in prepare_data.py
-    memory=32768,
-    timeout=6 * 60 * 60,
+    cpu=8,                            # image decoding / cropping in the prepare scripts
+    memory=65536,                     # merging the ImageNet parts needs room
+    timeout=24 * 60 * 60,             # Modal's maximum; long runs resume after a restart
     volumes={"/workspace": vol},
+    secrets=[modal.Secret.from_name("huggingface")],
     retries=modal.Retries(max_retries=2, initial_delay=10.0),  # GPU preempted -> rerun; train.py resumes
 )
 def run(script: str, env: str = "", args: str = ""):
@@ -93,4 +100,7 @@ def run(script: str, env: str = "", args: str = ""):
 
 @app.local_entrypoint()
 def main(script: str = "train.py", env: str = "", args: str = ""):
-    run.remote(script, env, args)
+    call = run.spawn(script, env, args)
+    print(f"Started {script} ({call.object_id}).")
+    print("Follow the logs:  modal app logs llm-image-gen")
+    print("Stop it:          modal app stop llm-image-gen")

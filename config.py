@@ -14,9 +14,11 @@ os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
 RUNS_DIR = f"{WORKSPACE}/runs"
 
+
 def env(name, default):
     v = os.environ.get(name)
     return default if v is None else type(default)(v)
+
 
 class Config:
     RUN_NAME = env("RUN_NAME", "qwen05b_animals_v2")
@@ -27,6 +29,8 @@ class Config:
     EPOCHS = env("EPOCHS", 5)
     BATCH_SIZE = env("BATCH_SIZE", 64)          # 48GB+ cards; use 32 + GRAD_CHECKPOINTING=1 on 24GB
     GRAD_CHECKPOINTING = env("GRAD_CHECKPOINTING", 0)
+    ROPE_2D = env("ROPE_2D", 1)                 # 1 = row/column-aware positions for image tokens
+    COMPILE = env("COMPILE", 1)                 # torch.compile for training (set 0 if it errors)
     LR = env("LR", 2e-4)
     WARMUP_STEPS = env("WARMUP_STEPS", 300)
     WEIGHT_DECAY = env("WEIGHT_DECAY", 0.05)
@@ -40,6 +44,8 @@ class Config:
 
     # Sampling
     CFG_SCALE = env("CFG_SCALE", 4.0)
+    # Labels shown in sample images (comma-separated names). Empty = first labels / evenly spaced.
+    SHOWCASE = env("SHOWCASE", "tabby,golden retriever,tiger,lion,red fox,giant panda,flamingo,goldfish")
     SEED = env("SEED", 0)
 
     @classmethod

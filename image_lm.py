@@ -9,6 +9,19 @@ as sequences of VQ tokens.
     codes = lm.generate([0, 1, 2])
 
     lm = ImageLM.load("runs/qwen05b_v2")                       # trained, for inference
+
+2D RoPE (rope_2d=True)
+----------------------
+Every position becomes 3 numbers (t, h, w) and the rotary frequencies are split
+between them (interleaved: frequency j follows component j % 3), like Qwen2-VL's
+multimodal RoPE.
+  - text tokens:  t = h = w = normal 1D position  ->  exactly the original RoPE,
+                  so the pretrained language ability is untouched
+  - image token at (row, col), image starting after position p:
+                  t = p + 1, h = p + 1 + row, w = p + 1 + col
+So attention between two image tokens "sees" their vertical and horizontal
+distance directly, instead of a flat 1D distance (a pixel 16 tokens back is
+the one right above).
 """
 
 import contextlib
@@ -16,32 +29,60 @@ import json
 import os
 
 import torch
+import torch.nn as nn
 import torch.nn.functional as F
 from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
+
+class MultiAxisRoPE(nn.Module):
+    """Drop-in replacement for the model's rotary embedding that also accepts
+    (3, B, T) position ids. (B, T) position ids give the original behaviour."""
+
+    def __init__(self, orig):
+        super().__init__()
+        self.orig = orig
+        n = orig.inv_freq.shape[0]
+        axis = torch.arange(n) % 3                                   # 0 = t, 1 = h, 2 = w
+        self.register_buffer("axis_onehot", F.one_hot(axis, 3).T.float()[:, None, None, :],
+                             persistent=False)                       # (3, 1, 1, n)
+
+    @torch.no_grad()
+    def forward(self, x, position_ids):
+        if position_ids.dim() == 2:
+            return self.orig(x, position_ids)
+        inv = self.orig.inv_freq.float().to(x.device)                # (n,)
+        freqs = position_ids.float()[..., None] * inv                # (3, B, T, n)
+        freqs = (freqs * self.axis_onehot.to(x.device)).sum(0)       # pick one axis per frequency
+        emb = torch.cat((freqs, freqs), dim=-1)
+        scale = getattr(self.orig, "attention_scaling", 1.0)
+        return (emb.cos() * scale).to(x.dtype), (emb.sin() * scale).to(x.dtype)
+
+
 class ImageLM:
     def __init__(self, llm_id, prompts, uncond_prompt, codebook=16384, grid=16,
-                 device="cuda", grad_checkpointing=False, pretrained=True):
+                 device="cuda", grad_checkpointing=False, pretrained=True, rope_2d=False):
         self.llm_id, self.prompts, self.uncond_prompt = llm_id, list(prompts), uncond_prompt
         self.codebook, self.grid, self.n_img = codebook, grid, grid * grid
-        self.device = device
+        self.device, self.rope_2d = device, rope_2d
         # bf16 autocast on CUDA; plain fp32 elsewhere (Mac / CPU)
         self.autocast = ((lambda: torch.autocast("cuda", dtype=torch.bfloat16)) if device == "cuda"
                          else contextlib.nullcontext)
 
         self.tokenizer = AutoTokenizer.from_pretrained(llm_id)
+        kw = dict(torch_dtype=torch.float32, attn_implementation="sdpa")
         if pretrained:
-            self.model = AutoModelForCausalLM.from_pretrained(llm_id, torch_dtype=torch.float32)
+            self.model = AutoModelForCausalLM.from_pretrained(llm_id, **kw)
         else:  # architecture only; weights come from a saved state dict
-            self.model = AutoModelForCausalLM.from_config(AutoConfig.from_pretrained(llm_id),
-                                                          torch_dtype=torch.float32)
+            self.model = AutoModelForCausalLM.from_config(AutoConfig.from_pretrained(llm_id), **kw)
+        if rope_2d:
+            self.model.model.rotary_emb = MultiAxisRoPE(self.model.model.rotary_emb)
         self.model.to(device)
 
         # Image token k  ->  id CODE_START + k ;  IMG_START right after them
         self.code_start = len(self.tokenizer)
         self.img_start_id = self.code_start + codebook
         old_rows = self.model.get_input_embeddings().weight.shape[0]
-        self.model.resize_token_embeddings(self.img_start_id + 1, pad_to_multiple_of=64)
+        self.model.resize_token_embeddings(self.img_start_id + 1, pad_to_multiple_of=64, mean_resizing=False)
         if pretrained:
             with torch.no_grad():  # new rows start near the average existing embedding
                 emb = self.model.get_input_embeddings().weight
@@ -53,6 +94,15 @@ class ImageLM:
             self.model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
             self.model.config.use_cache = False
 
+        # Transformer body used by loss(). compile_for_training() swaps in a compiled
+        # version; generate() always uses the plain one (its KV cache grows every
+        # step, which would make a compiled model recompile over and over).
+        self.train_body = self.model.model
+
+        # Row / column of each of the 256 image tokens (raster order)
+        idx = torch.arange(self.n_img, device=device)
+        self.img_row, self.img_col = idx // grid, idx % grid
+
         # Prompt table: one row per label, plus the unconditional prompt for CFG
         texts = self.prompts + [uncond_prompt]
         self.uncond_idx = len(self.prompts)
@@ -63,6 +113,12 @@ class ImageLM:
         self.p_len = max(len(e) for e in enc)
         self.prompt_ids = torch.tensor([[pad_id] * (self.p_len - len(e)) + e for e in enc], device=device)
         self.prompt_mask = torch.tensor([[0] * (self.p_len - len(e)) + [1] * len(e) for e in enc], device=device)
+
+    def compile_for_training(self):
+        """torch.compile the transformer body for training: fuses small operations
+        (norms, activations, RoPE, residual adds) into fewer GPU kernels.
+        Shares weights with self.model; the first steps are slow while it compiles."""
+        self.train_body = torch.compile(self.model.model)
 
     # ------------------------------------------------------------------ info
     @property
@@ -76,7 +132,25 @@ class ImageLM:
     def meta(self):
         """What ImageLM.load() needs to rebuild this model."""
         return {"llm_id": self.llm_id, "prompts": self.prompts, "uncond_prompt": self.uncond_prompt,
-                "codebook": self.codebook, "grid": self.grid}
+                "codebook": self.codebook, "grid": self.grid, "rope_2d": self.rope_2d}
+
+    # ------------------------------------------------------------------ positions
+    def image_positions(self, start, k0, k1):
+        """Positions of image tokens k0..k1-1 for sequences whose IMG_START sits at `start` (B,).
+        1D: start+1+k.  2D: (3, B, k1-k0) with t, h, w as described at the top."""
+        k = torch.arange(k0, k1, device=self.device)
+        base = start[:, None] + 1
+        if not self.rope_2d:
+            return base + k[None]
+        t = base.expand(-1, len(k))
+        h = base + self.img_row[k0:k1][None]
+        w = base + self.img_col[k0:k1][None]
+        return torch.stack([t, h, w])
+
+    def prefix_positions(self, mask):
+        """Prompt + IMG_START: ordinary positions; padding does not shift them."""
+        pos = (mask.cumsum(1) - 1).clamp(min=0)
+        return pos.unsqueeze(0).expand(3, -1, -1) if self.rope_2d else pos
 
     # ------------------------------------------------------------------ core
     def build_inputs(self, labels, codes=None):
@@ -85,10 +159,12 @@ class ImageLM:
                          torch.full((B, 1), self.img_start_id, device=self.device)], 1)
         mask = torch.cat([self.prompt_mask[labels],
                           torch.ones(B, 1, device=self.device, dtype=torch.long)], 1)
+        pos = self.prefix_positions(mask)
         if codes is not None:
+            start = pos[..., -1] if not self.rope_2d else pos[0, :, -1]
             ids = torch.cat([ids, codes + self.code_start], 1)
             mask = torch.cat([mask, torch.ones_like(codes)], 1)
-        pos = (mask.cumsum(1) - 1).clamp(min=0)   # padding does not shift positions
+            pos = torch.cat([pos, self.image_positions(start, 0, codes.shape[1])], -1)
         return ids, mask, pos
 
     def image_logits(self, h):
@@ -102,8 +178,8 @@ class ImageLM:
             labels[torch.rand(len(labels), device=self.device) < cfg_dropout] = self.uncond_idx
         ids, mask, pos = self.build_inputs(labels, codes)
         with self.autocast():
-            h = self.model.model(input_ids=ids[:, :-1], attention_mask=mask[:, :-1],
-                                 position_ids=pos[:, :-1]).last_hidden_state
+            h = self.train_body(input_ids=ids[:, :-1], attention_mask=mask[:, :-1],
+                                position_ids=pos[..., :-1]).last_hidden_state
             logits = self.image_logits(h[:, self.p_len:])   # position of IMG_START predicts token 0
         return F.cross_entropy(logits.float().reshape(-1, self.codebook), codes.reshape(-1))
 
@@ -116,11 +192,11 @@ class ImageLM:
         B = len(labels)
         lab = torch.tensor(list(labels) + [self.uncond_idx] * B, device=self.device)
         ids, mask, pos = self.build_inputs(lab)
+        start = pos[..., -1] if not self.rope_2d else pos[0, :, -1]
 
         with self.autocast():
             out = self.model.model(input_ids=ids, attention_mask=mask, position_ids=pos, use_cache=True)
         past, h = out.past_key_values, out.last_hidden_state[:, -1]
-        next_pos = pos[:, -1:] + 1
         codes = torch.zeros(B, self.n_img, dtype=torch.long, device=self.device)
 
         for i in range(self.n_img):
@@ -139,10 +215,9 @@ class ImageLM:
             mask = torch.cat([mask, torch.ones(2 * B, 1, device=self.device, dtype=torch.long)], 1)
             with self.autocast():
                 out = self.model.model(input_ids=(c + self.code_start).repeat(2).unsqueeze(1),
-                                       attention_mask=mask, position_ids=next_pos,
+                                       attention_mask=mask, position_ids=self.image_positions(start, i, i + 1),
                                        past_key_values=past, use_cache=True)
             past, h = out.past_key_values, out.last_hidden_state[:, -1]
-            next_pos = next_pos + 1
 
         if was_training:
             self.model.train()
@@ -167,7 +242,7 @@ class ImageLM:
         with open(os.path.join(run_dir, "run_config.json")) as f:
             m = json.load(f)["model"]
         lm = cls(m["llm_id"], m["prompts"], m["uncond_prompt"], m["codebook"], m["grid"],
-                 device=device, pretrained=False)
+                 device=device, pretrained=False, rope_2d=m.get("rope_2d", False))
         lm.load_weights(os.path.join(run_dir, weights))
         lm.model.eval()
         return lm
