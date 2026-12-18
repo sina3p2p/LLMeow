@@ -12,6 +12,8 @@ class TokenData:
     train_labels: torch.Tensor  # (N,)
     val_codes: torch.Tensor     # on device
     val_labels: torch.Tensor
+    train_groups: torch.Tensor  # source-image id of every sequence (captions are per source image)
+    val_groups: torch.Tensor
     label_names: list
     prompts: list
     uncond_prompt: str
@@ -35,6 +37,7 @@ def load_data(path, val_images=300, device="cuda", seed=0):
     return TokenData(
         train_codes=codes[~is_val], train_labels=labels[~is_val],
         val_codes=codes[is_val].to(device), val_labels=labels[is_val].to(device),
+        train_groups=groups[~is_val], val_groups=groups[is_val],
         label_names=d["label_names"], prompts=d["prompts"],
         uncond_prompt=d.get("uncond_prompt", "a photo"),
         codebook=d["codebook"], grid=d["grid"],

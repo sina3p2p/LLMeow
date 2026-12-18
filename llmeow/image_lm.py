@@ -6,6 +6,7 @@ as sequences of VQ tokens.
 
     lm = ImageLM("Qwen/Qwen2.5-0.5B", prompts, "a photo")     # fresh, for training
     loss = lm.loss(codes, labels, cfg_dropout=0.1)
+    loss = lm.loss_texts(codes, *lm.encode_texts(texts, length=48))   # free-text prompts
     codes = lm.generate([0, 1, 2])
 
     lm = ImageLM.load("runs/qwen05b_v2")                       # trained, for inference
@@ -153,14 +154,17 @@ class ImageLM:
         return pos.unsqueeze(0).expand(3, -1, -1) if self.rope_2d else pos
 
     # ------------------------------------------------------------------ core
-    def encode_texts(self, texts):
+    def encode_texts(self, texts, length=None):
         """Any prompt texts -> left-padded (ids, mask). Used for free-text prompts
-        (prompts never seen in training, other languages, ...)."""
+        (prompts never seen in training, other languages, ...). With `length`, every
+        prompt is cut / padded to exactly that many tokens (fixed shapes for torch.compile)."""
         pad_id = self.tokenizer.pad_token_id
         if pad_id is None:
             pad_id = self.tokenizer.eos_token_id
         enc = [self.tokenizer.encode(t, add_special_tokens=False) for t in texts]
-        n = max(len(e) for e in enc)
+        if length is not None:
+            enc = [e[:length] for e in enc]
+        n = length or max(len(e) for e in enc)
         ids = torch.tensor([[pad_id] * (n - len(e)) + e for e in enc], device=self.device)
         mask = torch.tensor([[0] * (n - len(e)) + [1] * len(e) for e in enc], device=self.device)
         return ids, mask
@@ -195,6 +199,98 @@ class ImageLM:
                                 position_ids=pos[..., :-1]).last_hidden_state
             logits = self.image_logits(h[:, self.p_len:])   # position of IMG_START predicts token 0
         return F.cross_entropy(logits.float().reshape(-1, self.codebook), codes.reshape(-1))
+
+    def loss_texts(self, codes, prompt_ids, prompt_mask, per_sequence=False):
+        """Loss of images `codes` under arbitrary prompts (from encode_texts).
+        per_sequence=True -> (B,) mean loss of each sequence instead of one number."""
+        ids, mask, pos = self.build_inputs(None, codes, prompt_ids=prompt_ids, prompt_mask=prompt_mask)
+        with self.autocast():
+            h = self.train_body(input_ids=ids[:, :-1], attention_mask=mask[:, :-1],
+                                position_ids=pos[..., :-1]).last_hidden_state
+            logits = self.image_logits(h[:, prompt_ids.shape[1]:])
+        ce = F.cross_entropy(logits.float().reshape(-1, self.codebook), codes.reshape(-1),
+                             reduction="none" if per_sequence else "mean")
+        return ce.view(codes.shape).mean(1) if per_sequence else ce
+
+    # ------------------------------------------------------------------ image -> text, plain text
+    #   understanding sequence = [IMG_START] [256 image tokens] [question] [answer] [EOS] [pad]
+    # IMG_START sits at position 0, the image tokens use the same (2D) positions as in
+    # generation, and the text continues right after the largest image position.
+
+    def text_logits(self, h):
+        """Scores over the text vocabulary only (image tokens are never written as text)."""
+        W = self.model.get_output_embeddings().weight[:self.code_start]
+        return h @ W.T
+
+    def encode_qa(self, questions, answers, length):
+        """Right-padded question+answer(+EOS) -> ids, attention mask, loss mask (answer only)."""
+        tok, eos = self.tokenizer, self.tokenizer.eos_token_id
+        rows, att, lm = [], [], []
+        for q, a in zip(questions, answers):
+            qi = tok.encode(q, add_special_tokens=False)
+            ai = tok.encode(a, add_special_tokens=False) + [eos] if a is not None else []
+            seq = (qi + ai)[:length]
+            n_q = min(len(qi), length)
+            pad = length - len(seq)
+            rows.append(seq + [eos] * pad)
+            att.append([1] * len(seq) + [0] * pad)
+            lm.append([0] * n_q + [1] * (len(seq) - n_q) + [0] * pad)
+        t = lambda x: torch.tensor(x, device=self.device)
+        return t(rows), t(att), t(lm)
+
+    def build_i2t(self, codes, text_ids, text_mask):
+        B, L = text_ids.shape
+        dev = self.device
+        ids = torch.cat([torch.full((B, 1), self.img_start_id, device=dev), codes + self.code_start, text_ids], 1)
+        mask = torch.cat([torch.ones(B, 1 + self.n_img, device=dev, dtype=torch.long), text_mask], 1)
+        if self.rope_2d:
+            zero = torch.zeros(B, 1, device=dev, dtype=torch.long)
+            img = self.image_positions(zero[:, 0], 0, self.n_img)          # (3, B, 256), starts at 1
+            txt = (self.grid + 1 + torch.arange(L, device=dev))[None, None].expand(3, B, L)
+            pos = torch.cat([zero[None].expand(3, B, 1), img, txt], -1)
+        else:
+            pos = torch.arange(1 + self.n_img + L, device=dev)[None].expand(B, -1)
+        return ids, mask, pos
+
+    def i2t_loss(self, codes, text_ids, text_mask, loss_mask):
+        """Loss of the answer text given the image (and the question)."""
+        ids, mask, pos = self.build_i2t(codes, text_ids, text_mask)
+        with self.autocast():
+            h = self.train_body(input_ids=ids[:, :-1], attention_mask=mask[:, :-1],
+                                position_ids=pos[..., :-1]).last_hidden_state
+            sel = loss_mask.bool()
+            logits = self.text_logits(h[:, self.n_img:][sel])     # hidden n_img+j predicts text token j
+        return F.cross_entropy(logits.float(), text_ids[sel])
+
+    def text_loss(self, ids):
+        """Ordinary next-token loss on plain text (keeps the language ability)."""
+        with self.autocast():
+            h = self.train_body(input_ids=ids[:, :-1]).last_hidden_state
+            logits = self.text_logits(h)
+        return F.cross_entropy(logits.float().reshape(-1, logits.shape[-1]), ids[:, 1:].reshape(-1))
+
+    @torch.no_grad()
+    def describe(self, codes, question="Describe this image.\n", max_new=40):
+        """Greedy text answer about images `codes` (B, 256)."""
+        was_training = self.model.training
+        self.model.eval()
+        B, eos = codes.shape[0], self.tokenizer.eos_token_id
+        q = self.tokenizer.encode(question, add_special_tokens=False)
+        text = torch.tensor([q] * B, device=self.device)
+        done = torch.zeros(B, dtype=torch.bool, device=self.device)
+        for _ in range(max_new):
+            ids, mask, pos = self.build_i2t(codes, text, torch.ones_like(text))
+            with self.autocast():
+                h = self.model.model(input_ids=ids, attention_mask=mask, position_ids=pos).last_hidden_state[:, -1]
+            nxt = self.text_logits(h.float()).argmax(-1)
+            nxt = torch.where(done, torch.full_like(nxt, eos), nxt)
+            text = torch.cat([text, nxt[:, None]], 1)
+            done |= nxt == eos
+            if done.all():
+                break
+        if was_training:
+            self.model.train()
+        return [self.tokenizer.decode([t for t in row[len(q):].tolist() if t != eos]).strip() for row in text]
 
     @torch.no_grad()
     def generate(self, labels=None, cfg=4.0, temperature=1.0, top_k=0, on_token=None, prompts=None):

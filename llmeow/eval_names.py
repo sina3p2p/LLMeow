@@ -1,11 +1,11 @@
 """Names of ImageNet animal classes in other languages, keyed by training label.
 
-Used only to *measure* whether prompts in languages the base model already knows still
-steer the images (train.py never trains on them unless P_SPANISH > 0, which uses ES_TRAIN).
+Answer key for the language checks, never used for training: train.py only *measures*
+whether prompts in languages the base model already knows steer the images.
 EVAL_LANGS: language -> (prompt template, names).
 """
 
-ES_TRAIN = {
+ES_A = {
     "goldfish": "un pez dorado", "great white shark": "un tiburón blanco", "ostrich": "un avestruz",
     "bald eagle": "un águila calva", "flamingo": "un flamenco", "pelican": "un pelícano",
     "king penguin": "un pingüino rey", "tabby": "un gato atigrado", "lion": "un león",
@@ -25,7 +25,7 @@ ES_TRAIN = {
     "scorpion": "un escorpión",
 }
 
-ES_TEST = {
+ES_B = {
     "hippopotamus": "un hipopótamo", "hog": "un cerdo", "three-toed sloth": "un perezoso",
     "otter": "una nutria", "skunk": "una mofeta", "badger": "un tejón",
     "Arabian camel": "un dromedario", "bison": "un bisonte", "hare": "una liebre",
@@ -64,5 +64,5 @@ FA = {
     "scorpion": "عقرب",
 }
 
-ES_ALL = {**ES_TRAIN, **ES_TEST}
+ES_ALL = {**ES_A, **ES_B}
 EVAL_LANGS = {"es": ("una foto de {n}", ES_ALL), "fa": ("عکس یک {n}", FA)}

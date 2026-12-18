@@ -13,12 +13,16 @@ give the script a token (on Modal: `modal secret create huggingface HF_TOKEN=hf_
 
 The dataset is streamed (nothing big is stored). Work is saved in parts, so a
 preempted or interrupted run continues where it stopped. Run on Modal:
-    modal run --detach modal_run.py --script prepare_imagenet.py
+    modal run --detach modal_run.py --script 1_prepare_imagenet.py
 Output: <WORKSPACE>/datasets/imagenet_<subset>.pt, then point training at it with
     DATA_PATH=/workspace/datasets/imagenet_animals.pt
 """
 
 import os
+
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # project root
 
 from llmeow.config import WORKSPACE, env
 

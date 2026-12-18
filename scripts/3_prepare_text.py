@@ -5,9 +5,9 @@ knows while it learns images. Built once, kept on the Volume.
 Source: Wikipedia in several languages (streamed, only the first articles of each dump).
 Tokenized with the model's tokenizer into fixed chunks of TEXT_LEN tokens.
 
-    modal run --detach modal_run.py --script prepare_text.py
+    modal run --detach modal_run.py --script 3_prepare_text.py
     # other languages / sizes:
-    modal run --detach modal_run.py --script prepare_text.py --env "TEXT_LANGS=en,fr,de FORCE=1"
+    modal run --detach modal_run.py --script 3_prepare_text.py --env "TEXT_LANGS=en,fr,de FORCE=1"
 
 Output: <WORKSPACE>/datasets/text_replay.pt = {"langs": {lang: (N, L) int32}, "len": L, ...}
 The last 128 chunks of each language are held out by train.py for perplexity checks.
@@ -17,6 +17,10 @@ import os
 
 import torch
 from transformers import AutoTokenizer
+
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # project root
 
 from llmeow.config import WORKSPACE, env
 

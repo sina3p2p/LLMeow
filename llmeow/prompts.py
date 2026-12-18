@@ -5,7 +5,6 @@ one fixed sentence per class.
 For every training image one prompt is drawn:
     p_uncond                 empty prompt (unconditional, for classifier-free guidance)
     p_caption                its own caption (full, first sentence, with or without "The image shows")
-    p_spanish                Spanish name (only for the ES_TRAIN classes)
     otherwise                an English template with the class name (sometimes an ImageNet synonym)
 
 No wording is special: "white fox", "a white fox", "a photo of a white fox" and a full
@@ -15,7 +14,6 @@ caption are all ordinary prompts, and the model draws an image for any of them.
 import random
 import re
 
-from eval_names import ES_TRAIN
 
 # English templates, all equally likely. {a} = "a" / "an", {n} = name. Bare names come
 # up often, so the model does not depend on "a photo of".
@@ -26,10 +24,6 @@ EN_TEMPLATES = [
 ]
 # Never used in training: scored during eval to test unseen wording
 EN_HELDOUT = "a photograph showing {a} {n}"
-
-ES_TEMPLATES = ["una foto de {n}", "{n}", "una imagen de {n}", "{n} en la naturaleza",
-                "una fotografía de {n}"]
-ES_EVAL = "una foto de {n}"
 
 CAPTION_LEADS = re.compile(r"^(the image shows|the image is of|this image shows|in this image,?|"
                            r"the picture shows|the photo shows)\s+", re.I)
@@ -55,7 +49,7 @@ def strip_lead(text):
 
 class PromptMixer:
     def __init__(self, label_names, uncond_prompt, captions=None, synonyms=None,
-                 p_uncond=0.1, p_caption=0.45, p_spanish=0.0, p_synonym=0.1, seed=0):
+                 p_uncond=0.1, p_caption=0.45, p_synonym=0.1, seed=0):
         """captions: list indexed by source-image id (str or None), or None.
         synonyms: {label: [names]} or None."""
         self.names = label_names
@@ -63,8 +57,7 @@ class PromptMixer:
         self.captions = captions
         self.synonyms = synonyms or {}
         self.p_uncond, self.p_caption = p_uncond, p_caption
-        self.p_spanish, self.p_synonym = p_spanish, p_synonym
-        self.es = {label_names.index(n): v for n, v in ES_TRAIN.items() if n in label_names}
+        self.p_synonym = p_synonym
         self.rng = random.Random(seed)
 
     def caption_variant(self, cap):
@@ -87,8 +80,6 @@ class PromptMixer:
         cap = self.captions[group] if self.captions is not None else None
         if cap and r.random() < self.p_caption / (1 - self.p_uncond):
             return self.caption_variant(cap)
-        if label in self.es and r.random() < self.p_spanish:
-            return r.choice(ES_TEMPLATES).format(n=self.es[label])
         return self.class_prompt(label)
 
     def sample(self, labels, groups):

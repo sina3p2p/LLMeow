@@ -24,9 +24,13 @@ import time
 
 import torch
 
-from image_lm import ImageLM
-from media import reveal_video, save_grid
-from vq_model import load_vq
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # project root
+
+from llmeow.image_lm import ImageLM
+from llmeow.media import reveal_video, save_grid
+from llmeow.vq_model import load_vq
 
 p = argparse.ArgumentParser()
 p.add_argument("--run", required=True, help="run folder with run_config.json and best_model_bf16.pt")

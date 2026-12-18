@@ -44,8 +44,6 @@ class Config:
     PROMPT_LEN = env("PROMPT_LEN", 48)          # prompt tokens (fixed, longer ones are cut)
     P_CAPTION = env("P_CAPTION", 0.45)          # share of samples with their image caption
     P_SYNONYM = env("P_SYNONYM", 0.1)           # class-name prompts that use an ImageNet synonym
-    P_SPANISH = env("P_SPANISH", 0.0)           # >0: also train on Spanish names (ES_TRAIN classes); off by default
-                                                # so other languages are only measured, never taught
     # Tasks, picked per step: t2i = draw (text -> image), i2t = describe (image -> text),
     # text = plain text replay (keeps the language). Stage 1: "i2t:0.8,text:0.2";
     # stage 2: "t2i:0.6,i2t:0.2,text:0.2"

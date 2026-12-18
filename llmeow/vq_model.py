@@ -12,6 +12,7 @@ from huggingface_hub import hf_hub_download
 CODEBOOK = 16384
 GRID = 16
 
+
 def swish(x):
     return x * torch.sigmoid(x)
 
@@ -193,7 +194,13 @@ class VQModel(nn.Module):
     @torch.no_grad()
     def encode_images(self, x):
         """(B, 3, 256, 256) in [-1, 1] -> (B, 256) int64 codes"""
-        return self.quantize.encode(self.quant_conv(self.encoder(x)))
+        if x.is_cuda:
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                h = self.encoder(x)          # the heavy part, on tensor cores
+            h = h.float()
+        else:
+            h = self.encoder(x)
+        return self.quantize.encode(self.quant_conv(h))  # quantization stays fp32
 
     @torch.no_grad()
     def decode_codes(self, codes):

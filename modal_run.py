@@ -1,35 +1,34 @@
 """
-Run any script of this project on a Modal GPU. All project files must be in this folder.
+Run any script in scripts/ on a Modal GPU, with the llmeow/ package next to it.
 
-    # one time: build a dataset (kept on the Volume, reused by every run)
-    modal run --detach modal_run.py --script prepare_data.py          # AFHQ + Oxford Pets
-    modal run --detach modal_run.py --script prepare_imagenet.py      # ImageNet animals (needs HF token)
+    # data (once; kept on the Volume, reused by every run)
+    modal run --detach modal_run.py --script 1_prepare_imagenet.py   # ImageNet animals -> tokens
+    modal run --detach scripts/2_caption_imagenet.py                  # captions (own Modal app)
+    modal run --detach modal_run.py --script 3_prepare_text.py       # multilingual text replay
 
-    # training runs (settings via --env, see config.py)
-    modal run --detach modal_run.py --script train.py --env "RUN_NAME=qwen05b_v2 EPOCHS=5"
-    modal run --detach modal_run.py --script train.py --env \
-        "RUN_NAME=imnet_animals_2d DATA_PATH=/workspace/datasets/imagenet_animals.pt EPOCHS=2 EVAL_EVERY=2000 SAVE_EVERY=1000 VAL_IMAGES=2000"
-    modal run --detach modal_run.py --script train.py \
-        --env "RUN_NAME=smol360_v2 LLM_ID=HuggingFaceTB/SmolLM2-360M EPOCHS=8"
+    # training (settings via --env, see llmeow/config.py)
+    modal run --detach modal_run.py --script 4_train.py --env "RUN_NAME=stage1_see ..."
 
     # generation on the GPU (command-line arguments via --args)
-    modal run modal_run.py --script generate.py \
-        --args "--run /workspace/runs/qwen05b_v2 --sweep --out /workspace/generated"
+    modal run --detach modal_run.py --script 5_generate.py --args "--run /workspace/runs/x --prompt 'a white fox'"
 
-    # logs / downloads
-    modal app logs llm-image-gen
-    modal volume get animal-ar runs/qwen05b_v2/samples ./samples_qwen05b_v2
+    # logs / stop / downloads
+    modal app logs llm-image-gen -f
+    modal app stop llm-image-gen
+    modal volume get animal-ar runs/x/samples ./runs/x/samples
 
-The Volume is mounted at /workspace, so the same scripts also run on RunPod.
+Keep --detach: the run then survives closing the terminal or Ctrl+C.
+The Volume is mounted at /workspace.
 """
 
+import os
 import shlex
 import threading
 
 import modal
 
-FILES = ["config.py", "vq_model.py", "image_lm.py", "data.py", "media.py",
-         "prepare_data.py", "prepare_imagenet.py", "train.py", "generate.py"]
+ROOT = os.path.dirname(os.path.abspath(__file__))
+IGNORE = ["**/__pycache__/**", "**/*.pyc"]
 
 # Hugging Face token (needed for ImageNet, which is gated). Create it once:
 #   modal secret create huggingface HF_TOKEN=hf_xxx
@@ -50,8 +49,8 @@ image = (
         "pillow",
     )
 )
-for f in FILES:
-    image = image.add_local_file(f, f"/root/project/{f}")
+image = (image.add_local_dir(os.path.join(ROOT, "llmeow"), "/root/project/llmeow", ignore=IGNORE)
+             .add_local_dir(os.path.join(ROOT, "scripts"), "/root/project/scripts", ignore=IGNORE))
 
 
 @app.function(
@@ -65,6 +64,7 @@ for f in FILES:
     retries=modal.Retries(max_retries=2, initial_delay=10.0),  # GPU preempted -> rerun; train.py resumes
 )
 def run(script: str, env: str = "", args: str = ""):
+    """script: a file name in scripts/, e.g. 4_train.py"""
     import os
     import runpy
     import sys
@@ -75,7 +75,8 @@ def run(script: str, env: str = "", args: str = ""):
         print(f"env {k}={v}", flush=True)
     os.chdir("/root/project")
     sys.path.insert(0, "/root/project")
-    sys.argv = [script] + shlex.split(args)
+    path = f"/root/project/scripts/{os.path.basename(script)}"
+    sys.argv = [path] + shlex.split(args)
 
     # Persist outputs to the Volume regularly, not only when the run ends
     stop = threading.Event()
@@ -89,7 +90,7 @@ def run(script: str, env: str = "", args: str = ""):
 
     threading.Thread(target=committer, daemon=True).start()
     try:
-        runpy.run_path(f"/root/project/{script}", run_name="__main__")
+        runpy.run_path(path, run_name="__main__")
     except SystemExit as e:
         if e.code not in (None, 0):
             raise
@@ -99,8 +100,9 @@ def run(script: str, env: str = "", args: str = ""):
 
 
 @app.local_entrypoint()
-def main(script: str = "train.py", env: str = "", args: str = ""):
+def main(script: str = "4_train.py", env: str = "", args: str = ""):
+    # spawn: the run keeps going on Modal even if this terminal is closed or Ctrl+C'd
     call = run.spawn(script, env, args)
     print(f"Started {script} ({call.object_id}).")
-    print("Follow the logs:  modal app logs llm-image-gen")
+    print("Follow the logs:  modal app logs llm-image-gen -f")
     print("Stop it:          modal app stop llm-image-gen")
