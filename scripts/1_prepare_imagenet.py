@@ -20,7 +20,7 @@ Output: <WORKSPACE>/datasets/imagenet_<subset>.pt, then point training at it wit
 
 import os
 
-from config import WORKSPACE, env
+from llmeow.config import WORKSPACE, env
 
 SUBSET = env("IMAGENET_SUBSET", "animals")
 VIEWS = env("VIEWS", 2)
@@ -38,7 +38,7 @@ import torchvision.transforms as T
 from datasets import load_dataset
 from PIL import Image
 
-from vq_model import CODEBOOK, GRID, load_vq
+from llmeow.vq_model import CODEBOOK, GRID, load_vq
 
 assert SUBSET in ("animals", "all") and VIEWS in (2, 4)
 

@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Data and outputs (live on the Modal volume)
+/datasets/
+/runs/
+/generated/
+/workspace/
+
+# Mac
+.DS_Store

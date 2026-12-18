@@ -1,0 +1,2410 @@
+[
+ {
+  "id": 74291,
+  "src": "cuc",
+  "dst": 64932,
+  "dst_tok": "Ġcucumber",
+  "margin": 1.604
+ },
+ {
+  "id": 30118,
+  "src": "yme",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.564
+ },
+ {
+  "id": 47499,
+  "src": "ASF",
+  "dst": 3693,
+  "dst_tok": "ĠAmerican",
+  "margin": 1.307
+ },
+ {
+  "id": 64033,
+  "src": "hud",
+  "dst": 3753,
+  "dst_tok": "Ġhouse",
+  "margin": 1.239
+ },
+ {
+  "id": 26660,
+  "src": "RAY",
+  "dst": 18299,
+  "dst_tok": "Ġray",
+  "margin": 2.386
+ },
+ {
+  "id": 46720,
+  "src": "agu",
+  "dst": 3015,
+  "dst_tok": "Ġwater",
+  "margin": 2.801
+ },
+ {
+  "id": 51657,
+  "src": "nar",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.568
+ },
+ {
+  "id": 21603,
+  "src": "Toy",
+  "dst": 21357,
+  "dst_tok": "Ġtoy",
+  "margin": 3.341
+ },
+ {
+  "id": 23544,
+  "src": "eph",
+  "dst": 45740,
+  "dst_tok": "Ġelephant",
+  "margin": 1.955
+ },
+ {
+  "id": 20951,
+  "src": "Kit",
+  "dst": 16138,
+  "dst_tok": "Ġkit",
+  "margin": 1.668
+ },
+ {
+  "id": 3919,
+  "src": "ALL",
+  "dst": 678,
+  "dst_tok": "Ġall",
+  "margin": 1.661
+ },
+ {
+  "id": 47220,
+  "src": "yor",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.504
+ },
+ {
+  "id": 19939,
+  "src": "Ice",
+  "dst": 9853,
+  "dst_tok": "Ġice",
+  "margin": 3.171
+ },
+ {
+  "id": 84533,
+  "src": "nal",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.129
+ },
+ {
+  "id": 59729,
+  "src": "Oro",
+  "dst": 6623,
+  "dst_tok": "Ġgold",
+  "margin": 2.999
+ },
+ {
+  "id": 98789,
+  "src": "lup",
+  "dst": 36542,
+  "dst_tok": "Ġwolf",
+  "margin": 1.558
+ },
+ {
+  "id": 51260,
+  "src": "neo",
+  "dst": 501,
+  "dst_tok": "Ġnew",
+  "margin": 2.926
+ },
+ {
+  "id": 8807,
+  "src": "thr",
+  "dst": 2326,
+  "dst_tok": "Ġthree",
+  "margin": 1.174
+ },
+ {
+  "id": 67242,
+  "src": "Loy",
+  "dst": 16820,
+  "dst_tok": "Ġlady",
+  "margin": 1.084
+ },
+ {
+  "id": 2886,
+  "src": "une",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 1.418
+ },
+ {
+  "id": 97810,
+  "src": "DOG",
+  "dst": 5562,
+  "dst_tok": "Ġdog",
+  "margin": 2.573
+ },
+ {
+  "id": 39941,
+  "src": "Ham",
+  "dst": 13515,
+  "dst_tok": "Ġham",
+  "margin": 2.186
+ },
+ {
+  "id": 57868,
+  "src": "Ens",
+  "dst": 6364,
+  "dst_tok": "ĠEnglish",
+  "margin": 1.742
+ },
+ {
+  "id": 78199,
+  "src": "TAB",
+  "dst": 5651,
+  "dst_tok": "Ġtab",
+  "margin": 1.057
+ },
+ {
+  "id": 2396,
+  "src": "ram",
+  "dst": 17823,
+  "dst_tok": "Ġram",
+  "margin": 1.28
+ },
+ {
+  "id": 91408,
+  "src": "Nes",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.298
+ },
+ {
+  "id": 69773,
+  "src": "nip",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.248
+ },
+ {
+  "id": 5612,
+  "src": "mar",
+  "dst": 9396,
+  "dst_tok": "Ġsea",
+  "margin": 1.806
+ },
+ {
+  "id": 44256,
+  "src": "kat",
+  "dst": 8251,
+  "dst_tok": "Ġcat",
+  "margin": 1.443
+ },
+ {
+  "id": 11461,
+  "src": "Bad",
+  "dst": 3873,
+  "dst_tok": "Ġbad",
+  "margin": 3.269
+ },
+ {
+  "id": 91952,
+  "src": "SEA",
+  "dst": 9396,
+  "dst_tok": "Ġsea",
+  "margin": 2.971
+ },
+ {
+  "id": 66810,
+  "src": "yro",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 1.487
+ },
+ {
+  "id": 95048,
+  "src": "Ney",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.62
+ },
+ {
+  "id": 52757,
+  "src": "yar",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.348
+ },
+ {
+  "id": 48940,
+  "src": "Dog",
+  "dst": 5562,
+  "dst_tok": "Ġdog",
+  "margin": 2.662
+ },
+ {
+  "id": 15029,
+  "src": "Sea",
+  "dst": 9396,
+  "dst_tok": "Ġsea",
+  "margin": 2.338
+ },
+ {
+  "id": 80388,
+  "src": "hud",
+  "dst": 3753,
+  "dst_tok": "Ġhouse",
+  "margin": 1.239
+ },
+ {
+  "id": 30237,
+  "src": "HUD",
+  "dst": 3753,
+  "dst_tok": "Ġhouse",
+  "margin": 1.566
+ },
+ {
+  "id": 2816,
+  "src": "gre",
+  "dst": 6176,
+  "dst_tok": "Ġgreen",
+  "margin": 1.367
+ },
+ {
+  "id": 55997,
+  "src": "nei",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 2.645
+ },
+ {
+  "id": 32152,
+  "src": "nea",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 2.909
+ },
+ {
+  "id": 42420,
+  "src": "yun",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 2.895
+ },
+ {
+  "id": 11455,
+  "src": "war",
+  "dst": 4116,
+  "dst_tok": "Ġwar",
+  "margin": 4.31
+ },
+ {
+  "id": 75025,
+  "src": "yms",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 2.689
+ },
+ {
+  "id": 891,
+  "src": "ble",
+  "dst": 6303,
+  "dst_tok": "Ġblue",
+  "margin": 2.149
+ },
+ {
+  "id": 56404,
+  "src": "yny",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.032
+ },
+ {
+  "id": 54234,
+  "src": "ypy",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.388
+ },
+ {
+  "id": 86172,
+  "src": "tik",
+  "dst": 9341,
+  "dst_tok": "Ġtick",
+  "margin": 2.333
+ },
+ {
+  "id": 62530,
+  "src": "nga",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 1.235
+ },
+ {
+  "id": 41403,
+  "src": "nox",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.788
+ },
+ {
+  "id": 28050,
+  "src": "tic",
+  "dst": 9341,
+  "dst_tok": "Ġtick",
+  "margin": 1.365
+ },
+ {
+  "id": 24871,
+  "src": "Ing",
+  "dst": 6364,
+  "dst_tok": "ĠEnglish",
+  "margin": 1.597
+ },
+ {
+  "id": 74284,
+  "src": "ysi",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.202
+ },
+ {
+  "id": 59300,
+  "src": "ypo",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 1.806
+ },
+ {
+  "id": 37430,
+  "src": "Bee",
+  "dst": 37228,
+  "dst_tok": "Ġbee",
+  "margin": 2.397
+ },
+ {
+  "id": 79791,
+  "src": "KIT",
+  "dst": 16138,
+  "dst_tok": "Ġkit",
+  "margin": 2.299
+ },
+ {
+  "id": 722,
+  "src": "ery",
+  "dst": 2518,
+  "dst_tok": "Ġred",
+  "margin": 1.609
+ },
+ {
+  "id": 8738,
+  "src": "GER",
+  "dst": 5938,
+  "dst_tok": "ĠGerman",
+  "margin": 1.303
+ },
+ {
+  "id": 29187,
+  "src": "Ray",
+  "dst": 18299,
+  "dst_tok": "Ġray",
+  "margin": 1.443
+ },
+ {
+  "id": 54563,
+  "src": "TRI",
+  "dst": 2326,
+  "dst_tok": "Ġthree",
+  "margin": 1.177
+ },
+ {
+  "id": 53000,
+  "src": "Fly",
+  "dst": 11466,
+  "dst_tok": "Ġfly",
+  "margin": 2.504
+ },
+ {
+  "id": 49176,
+  "src": "TAB",
+  "dst": 5651,
+  "dst_tok": "Ġtab",
+  "margin": 1.057
+ },
+ {
+  "id": 20705,
+  "src": "Her",
+  "dst": 1059,
+  "dst_tok": "Ġher",
+  "margin": 1.002
+ },
+ {
+  "id": 51330,
+  "src": "Ice",
+  "dst": 9853,
+  "dst_tok": "Ġice",
+  "margin": 3.171
+ },
+ {
+  "id": 4873,
+  "src": "nes",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 3.094
+ },
+ {
+  "id": 18719,
+  "src": "hub",
+  "dst": 3753,
+  "dst_tok": "Ġhouse",
+  "margin": 1.012
+ },
+ {
+  "id": 6504,
+  "src": "RED",
+  "dst": 2518,
+  "dst_tok": "Ġred",
+  "margin": 2.319
+ },
+ {
+  "id": 23532,
+  "src": "HOW",
+  "dst": 1246,
+  "dst_tok": "Ġhow",
+  "margin": 1.588
+ },
+ {
+  "id": 73695,
+  "src": "Owl",
+  "dst": 52269,
+  "dst_tok": "Ġowl",
+  "margin": 2.803
+ },
+ {
+  "id": 95150,
+  "src": "cai",
+  "dst": 8251,
+  "dst_tok": "Ġcat",
+  "margin": 1.255
+ },
+ {
+  "id": 75199,
+  "src": "yps",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 2.338
+ },
+ {
+  "id": 56751,
+  "src": "nim",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 2.176
+ },
+ {
+  "id": 60024,
+  "src": "thr",
+  "dst": 2326,
+  "dst_tok": "Ġthree",
+  "margin": 1.174
+ },
+ {
+  "id": 12990,
+  "src": "Arm",
+  "dst": 6773,
+  "dst_tok": "Ġarm",
+  "margin": 2.27
+ },
+ {
+  "id": 77608,
+  "src": "FIR",
+  "dst": 3940,
+  "dst_tok": "Ġfire",
+  "margin": 2.394
+ },
+ {
+  "id": 3591,
+  "src": "ien",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 1.617
+ },
+ {
+  "id": 28753,
+  "src": "Nar",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.627
+ },
+ {
+  "id": 49769,
+  "src": "Hog",
+  "dst": 45925,
+  "dst_tok": "Ġhog",
+  "margin": 1.09
+ },
+ {
+  "id": 59143,
+  "src": "ail",
+  "dst": 678,
+  "dst_tok": "Ġall",
+  "margin": 1.516
+ },
+ {
+  "id": 89499,
+  "src": "Rae",
+  "dst": 2518,
+  "dst_tok": "Ġred",
+  "margin": 1.634
+ },
+ {
+  "id": 20594,
+  "src": "NEW",
+  "dst": 501,
+  "dst_tok": "Ġnew",
+  "margin": 2.447
+ },
+ {
+  "id": 81708,
+  "src": "yne",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 2.575
+ },
+ {
+  "id": 60722,
+  "src": "yla",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 4.025
+ },
+ {
+  "id": 93879,
+  "src": "Tig",
+  "dst": 51735,
+  "dst_tok": "Ġtiger",
+  "margin": 1.783
+ },
+ {
+  "id": 85185,
+  "src": "jap",
+  "dst": 10769,
+  "dst_tok": "ĠJapanese",
+  "margin": 2.116
+ },
+ {
+  "id": 3731,
+  "src": "Red",
+  "dst": 2518,
+  "dst_tok": "Ġred",
+  "margin": 2.289
+ },
+ {
+  "id": 24307,
+  "src": "cas",
+  "dst": 3753,
+  "dst_tok": "Ġhouse",
+  "margin": 2.858
+ },
+ {
+  "id": 47718,
+  "src": "BAD",
+  "dst": 3873,
+  "dst_tok": "Ġbad",
+  "margin": 2.17
+ },
+ {
+  "id": 93146,
+  "src": "nga",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 1.235
+ },
+ {
+  "id": 26682,
+  "src": "hub",
+  "dst": 3753,
+  "dst_tok": "Ġhouse",
+  "margin": 1.012
+ },
+ {
+  "id": 95085,
+  "src": "caz",
+  "dst": 8251,
+  "dst_tok": "Ġcat",
+  "margin": 1.916
+ },
+ {
+  "id": 802,
+  "src": "fer",
+  "dst": 3940,
+  "dst_tok": "Ġfire",
+  "margin": 1.418
+ },
+ {
+  "id": 59161,
+  "src": "Sea",
+  "dst": 9396,
+  "dst_tok": "Ġsea",
+  "margin": 2.338
+ },
+ {
+  "id": 17358,
+  "src": "Cat",
+  "dst": 8251,
+  "dst_tok": "Ġcat",
+  "margin": 2.717
+ },
+ {
+  "id": 69014,
+  "src": "boa",
+  "dst": 81932,
+  "dst_tok": "Ġboa",
+  "margin": 2.333
+ },
+ {
+  "id": 52091,
+  "src": "anj",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.361
+ },
+ {
+  "id": 94893,
+  "src": "oro",
+  "dst": 6623,
+  "dst_tok": "Ġgold",
+  "margin": 4.605
+ },
+ {
+  "id": 18307,
+  "src": "oro",
+  "dst": 6623,
+  "dst_tok": "Ġgold",
+  "margin": 4.605
+ },
+ {
+  "id": 15547,
+  "src": "Esc",
+  "dst": 6364,
+  "dst_tok": "ĠEnglish",
+  "margin": 1.187
+ },
+ {
+  "id": 1960,
+  "src": "ten",
+  "dst": 5779,
+  "dst_tok": "Ġten",
+  "margin": 2.345
+ },
+ {
+  "id": 49889,
+  "src": "sia",
+  "dst": 9396,
+  "dst_tok": "Ġsea",
+  "margin": 2.616
+ },
+ {
+  "id": 70692,
+  "src": "dur",
+  "dst": 1293,
+  "dst_tok": "Ġlong",
+  "margin": 1.251
+ },
+ {
+  "id": 558,
+  "src": "ice",
+  "dst": 9853,
+  "dst_tok": "Ġice",
+  "margin": 4.892
+ },
+ {
+  "id": 32687,
+  "src": "Ten",
+  "dst": 5779,
+  "dst_tok": "Ġten",
+  "margin": 2.374
+ },
+ {
+  "id": 81453,
+  "src": "yas",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.398
+ },
+ {
+  "id": 38134,
+  "src": "ycz",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 2.227
+ },
+ {
+  "id": 46945,
+  "src": "nek",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 3.264
+ },
+ {
+  "id": 143475,
+  "src": "urz",
+  "dst": 7002,
+  "dst_tok": "Ġwall",
+  "margin": 1.493
+ },
+ {
+  "id": 67913,
+  "src": "amd",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 2.728
+ },
+ {
+  "id": 57983,
+  "src": "WAR",
+  "dst": 4116,
+  "dst_tok": "Ġwar",
+  "margin": 2.562
+ },
+ {
+  "id": 70493,
+  "src": "Fon",
+  "dst": 8585,
+  "dst_tok": "ĠFrench",
+  "margin": 1.415
+ },
+ {
+  "id": 51718,
+  "src": "BLE",
+  "dst": 6303,
+  "dst_tok": "Ġblue",
+  "margin": 1.161
+ },
+ {
+  "id": 2406,
+  "src": "tri",
+  "dst": 2326,
+  "dst_tok": "Ġthree",
+  "margin": 2.139
+ },
+ {
+  "id": 28684,
+  "src": "War",
+  "dst": 4116,
+  "dst_tok": "Ġwar",
+  "margin": 2.413
+ },
+ {
+  "id": 3036,
+  "src": "And",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 1.415
+ },
+ {
+  "id": 12495,
+  "src": "nen",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 2.309
+ },
+ {
+  "id": 84964,
+  "src": "afr",
+  "dst": 11643,
+  "dst_tok": "ĠAfrican",
+  "margin": 2.086
+ },
+ {
+  "id": 21726,
+  "src": "wap",
+  "dst": 3015,
+  "dst_tok": "Ġwater",
+  "margin": 1.064
+ },
+ {
+  "id": 63124,
+  "src": "Nec",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.088
+ },
+ {
+  "id": 41835,
+  "src": "hos",
+  "dst": 3753,
+  "dst_tok": "Ġhouse",
+  "margin": 2.774
+ },
+ {
+  "id": 96824,
+  "src": "nir",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 2.268
+ },
+ {
+  "id": 78240,
+  "src": "eag",
+  "dst": 59889,
+  "dst_tok": "Ġeagle",
+  "margin": 3.461
+ },
+ {
+  "id": 51267,
+  "src": "SPR",
+  "dst": 10464,
+  "dst_tok": "Ġspring",
+  "margin": 1.488
+ },
+ {
+  "id": 58583,
+  "src": "Tod",
+  "dst": 678,
+  "dst_tok": "Ġall",
+  "margin": 1.472
+ },
+ {
+  "id": 2585,
+  "src": "How",
+  "dst": 1246,
+  "dst_tok": "Ġhow",
+  "margin": 1.183
+ },
+ {
+  "id": 30486,
+  "src": "ARM",
+  "dst": 6773,
+  "dst_tok": "Ġarm",
+  "margin": 1.354
+ },
+ {
+  "id": 33497,
+  "src": "BLE",
+  "dst": 6303,
+  "dst_tok": "Ġblue",
+  "margin": 1.161
+ },
+ {
+  "id": 9605,
+  "src": "owl",
+  "dst": 52269,
+  "dst_tok": "Ġowl",
+  "margin": 4.342
+ },
+ {
+  "id": 32031,
+  "src": "bee",
+  "dst": 37228,
+  "dst_tok": "Ġbee",
+  "margin": 3.529
+ },
+ {
+  "id": 61447,
+  "src": "tic",
+  "dst": 9341,
+  "dst_tok": "Ġtick",
+  "margin": 1.365
+ },
+ {
+  "id": 22891,
+  "src": "nya",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.869
+ },
+ {
+  "id": 41623,
+  "src": "fis",
+  "dst": 7640,
+  "dst_tok": "Ġfish",
+  "margin": 1.201
+ },
+ {
+  "id": 63990,
+  "src": "Hos",
+  "dst": 3753,
+  "dst_tok": "Ġhouse",
+  "margin": 2.691
+ },
+ {
+  "id": 23026,
+  "src": "BOX",
+  "dst": 3745,
+  "dst_tok": "Ġbox",
+  "margin": 2.926
+ },
+ {
+  "id": 87367,
+  "src": "icl",
+  "dst": 9853,
+  "dst_tok": "Ġice",
+  "margin": 1.221
+ },
+ {
+  "id": 1532,
+  "src": "New",
+  "dst": 501,
+  "dst_tok": "Ġnew",
+  "margin": 2.116
+ },
+ {
+  "id": 3567,
+  "src": "AND",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 1.648
+ },
+ {
+  "id": 2030,
+  "src": "und",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 1.385
+ },
+ {
+  "id": 3594,
+  "src": "mar",
+  "dst": 9396,
+  "dst_tok": "Ġsea",
+  "margin": 1.806
+ },
+ {
+  "id": 4340,
+  "src": "How",
+  "dst": 1246,
+  "dst_tok": "Ġhow",
+  "margin": 1.183
+ },
+ {
+  "id": 11763,
+  "src": "ast",
+  "dst": 6774,
+  "dst_tok": "Ġstar",
+  "margin": 1.129
+ },
+ {
+  "id": 29411,
+  "src": "Jag",
+  "dst": 26742,
+  "dst_tok": "Ġjag",
+  "margin": 1.457
+ },
+ {
+  "id": 84449,
+  "src": "nze",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.9
+ },
+ {
+  "id": 6033,
+  "src": "Red",
+  "dst": 2518,
+  "dst_tok": "Ġred",
+  "margin": 2.289
+ },
+ {
+  "id": 11346,
+  "src": "cap",
+  "dst": 2062,
+  "dst_tok": "Ġcap",
+  "margin": 1.817
+ },
+ {
+  "id": 30353,
+  "src": "fen",
+  "dst": 3940,
+  "dst_tok": "Ġfire",
+  "margin": 1.875
+ },
+ {
+  "id": 29174,
+  "src": "naj",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.515
+ },
+ {
+  "id": 17082,
+  "src": "Bad",
+  "dst": 3873,
+  "dst_tok": "Ġbad",
+  "margin": 3.269
+ },
+ {
+  "id": 24990,
+  "src": "yon",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.117
+ },
+ {
+  "id": 8261,
+  "src": "Box",
+  "dst": 3745,
+  "dst_tok": "Ġbox",
+  "margin": 3.432
+ },
+ {
+  "id": 15139,
+  "src": "Tab",
+  "dst": 5651,
+  "dst_tok": "Ġtab",
+  "margin": 1.685
+ },
+ {
+  "id": 49242,
+  "src": "Cas",
+  "dst": 3753,
+  "dst_tok": "Ġhouse",
+  "margin": 1.9
+ },
+ {
+  "id": 73951,
+  "src": "Cic",
+  "dst": 53777,
+  "dst_tok": "Ġcic",
+  "margin": 1.076
+ },
+ {
+  "id": 71712,
+  "src": "Hof",
+  "dst": 3753,
+  "dst_tok": "Ġhouse",
+  "margin": 1.462
+ },
+ {
+  "id": 52344,
+  "src": "yna",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 2.861
+ },
+ {
+  "id": 75270,
+  "src": "arb",
+  "dst": 4916,
+  "dst_tok": "Ġtree",
+  "margin": 2.201
+ },
+ {
+  "id": 24324,
+  "src": "Nev",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.295
+ },
+ {
+  "id": 79614,
+  "src": "wol",
+  "dst": 36542,
+  "dst_tok": "Ġwolf",
+  "margin": 1.143
+ },
+ {
+  "id": 40183,
+  "src": "ner",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.691
+ },
+ {
+  "id": 65804,
+  "src": "Ner",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.194
+ },
+ {
+  "id": 88473,
+  "src": "hoc",
+  "dst": 3753,
+  "dst_tok": "Ġhouse",
+  "margin": 1.015
+ },
+ {
+  "id": 11054,
+  "src": "Cas",
+  "dst": 3753,
+  "dst_tok": "Ġhouse",
+  "margin": 1.9
+ },
+ {
+  "id": 2145,
+  "src": "ane",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.112
+ },
+ {
+  "id": 29025,
+  "src": "wat",
+  "dst": 3015,
+  "dst_tok": "Ġwater",
+  "margin": 3.801
+ },
+ {
+  "id": 1194,
+  "src": "ner",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.691
+ },
+ {
+  "id": 43485,
+  "src": "fen",
+  "dst": 3940,
+  "dst_tok": "Ġfire",
+  "margin": 1.875
+ },
+ {
+  "id": 60197,
+  "src": "HOW",
+  "dst": 1246,
+  "dst_tok": "Ġhow",
+  "margin": 1.588
+ },
+ {
+  "id": 12475,
+  "src": "Tre",
+  "dst": 2326,
+  "dst_tok": "Ġthree",
+  "margin": 1.323
+ },
+ {
+  "id": 33755,
+  "src": "kat",
+  "dst": 8251,
+  "dst_tok": "Ġcat",
+  "margin": 1.443
+ },
+ {
+  "id": 37884,
+  "src": "cro",
+  "dst": 14093,
+  "dst_tok": "Ġcro",
+  "margin": 1.331
+ },
+ {
+  "id": 86352,
+  "src": "MDB",
+  "dst": 23279,
+  "dst_tok": "ĠMexican",
+  "margin": 1.635
+ },
+ {
+  "id": 36121,
+  "src": "Esc",
+  "dst": 6364,
+  "dst_tok": "ĠEnglish",
+  "margin": 1.187
+ },
+ {
+  "id": 8073,
+  "src": "rey",
+  "dst": 11477,
+  "dst_tok": "Ġking",
+  "margin": 2.593
+ },
+ {
+  "id": 8344,
+  "src": "Bit",
+  "dst": 2699,
+  "dst_tok": "Ġbit",
+  "margin": 1.254
+ },
+ {
+  "id": 18013,
+  "src": "lyn",
+  "dst": 89203,
+  "dst_tok": "Ġlyn",
+  "margin": 1.8
+ },
+ {
+  "id": 64320,
+  "src": "ymm",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.604
+ },
+ {
+  "id": 94680,
+  "src": "yah",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 2.764
+ },
+ {
+  "id": 75189,
+  "src": "nya",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.869
+ },
+ {
+  "id": 32459,
+  "src": "lld",
+  "dst": 1293,
+  "dst_tok": "Ġlong",
+  "margin": 1.111
+ },
+ {
+  "id": 40153,
+  "src": "lob",
+  "dst": 15933,
+  "dst_tok": "Ġleaf",
+  "margin": 1.96
+ },
+ {
+  "id": 2011,
+  "src": "box",
+  "dst": 3745,
+  "dst_tok": "Ġbox",
+  "margin": 4.681
+ },
+ {
+  "id": 8146,
+  "src": "mur",
+  "dst": 7002,
+  "dst_tok": "Ġwall",
+  "margin": 1.275
+ },
+ {
+  "id": 6252,
+  "src": "Her",
+  "dst": 1059,
+  "dst_tok": "Ġher",
+  "margin": 1.002
+ },
+ {
+  "id": 20810,
+  "src": "lng",
+  "dst": 1293,
+  "dst_tok": "Ġlong",
+  "margin": 1.576
+ },
+ {
+  "id": 2922,
+  "src": "eng",
+  "dst": 6364,
+  "dst_tok": "ĠEnglish",
+  "margin": 2.44
+ },
+ {
+  "id": 52222,
+  "src": "icz",
+  "dst": 9853,
+  "dst_tok": "Ġice",
+  "margin": 1.079
+ },
+ {
+  "id": 58488,
+  "src": "arb",
+  "dst": 4916,
+  "dst_tok": "Ġtree",
+  "margin": 2.201
+ },
+ {
+  "id": 14649,
+  "src": "mal",
+  "dst": 3873,
+  "dst_tok": "Ġbad",
+  "margin": 3.676
+ },
+ {
+  "id": 2649,
+  "src": "aff",
+  "dst": 3527,
+  "dst_tok": "Ġaff",
+  "margin": 1.644
+ },
+ {
+  "id": 22446,
+  "src": "tri",
+  "dst": 2326,
+  "dst_tok": "Ġthree",
+  "margin": 2.139
+ },
+ {
+  "id": 71440,
+  "src": "yre",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.462
+ },
+ {
+  "id": 40563,
+  "src": "ICE",
+  "dst": 9853,
+  "dst_tok": "Ġice",
+  "margin": 2.854
+ },
+ {
+  "id": 9582,
+  "src": "Ham",
+  "dst": 13515,
+  "dst_tok": "Ġham",
+  "margin": 2.186
+ },
+ {
+  "id": 3564,
+  "src": "New",
+  "dst": 501,
+  "dst_tok": "Ġnew",
+  "margin": 2.116
+ },
+ {
+  "id": 14753,
+  "src": "ylv",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 2.955
+ },
+ {
+  "id": 1721,
+  "src": "ync",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.311
+ },
+ {
+  "id": 76896,
+  "src": "yth",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.32
+ },
+ {
+  "id": 13282,
+  "src": "Fox",
+  "dst": 38835,
+  "dst_tok": "Ġfox",
+  "margin": 2.162
+ },
+ {
+  "id": 82942,
+  "src": "gep",
+  "dst": 62137,
+  "dst_tok": "Ġgoose",
+  "margin": 1.087
+ },
+ {
+  "id": 13855,
+  "src": "bad",
+  "dst": 3873,
+  "dst_tok": "Ġbad",
+  "margin": 4.184
+ },
+ {
+  "id": 76975,
+  "src": "ymi",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.726
+ },
+ {
+  "id": 4106,
+  "src": "Eng",
+  "dst": 6364,
+  "dst_tok": "ĠEnglish",
+  "margin": 2.215
+ },
+ {
+  "id": 58260,
+  "src": "ynn",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.705
+ },
+ {
+  "id": 67970,
+  "src": "Toy",
+  "dst": 21357,
+  "dst_tok": "Ġtoy",
+  "margin": 3.341
+ },
+ {
+  "id": 20917,
+  "src": "BIT",
+  "dst": 2699,
+  "dst_tok": "Ġbit",
+  "margin": 1.501
+ },
+ {
+  "id": 48554,
+  "src": "Pig",
+  "dst": 23694,
+  "dst_tok": "Ġpig",
+  "margin": 2.268
+ },
+ {
+  "id": 12032,
+  "src": "hen",
+  "dst": 47816,
+  "dst_tok": "Ġhen",
+  "margin": 3.153
+ },
+ {
+  "id": 10651,
+  "src": "dur",
+  "dst": 1293,
+  "dst_tok": "Ġlong",
+  "margin": 1.251
+ },
+ {
+  "id": 4760,
+  "src": "cas",
+  "dst": 3753,
+  "dst_tok": "Ġhouse",
+  "margin": 2.858
+ },
+ {
+  "id": 24705,
+  "src": "yll",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.68
+ },
+ {
+  "id": 931,
+  "src": "new",
+  "dst": 501,
+  "dst_tok": "Ġnew",
+  "margin": 4.11
+ },
+ {
+  "id": 85385,
+  "src": "trs",
+  "dst": 2326,
+  "dst_tok": "Ġthree",
+  "margin": 1.031
+ },
+ {
+  "id": 13255,
+  "src": "Ray",
+  "dst": 18299,
+  "dst_tok": "Ġray",
+  "margin": 1.443
+ },
+ {
+  "id": 13070,
+  "src": "Hen",
+  "dst": 47816,
+  "dst_tok": "Ġhen",
+  "margin": 2.627
+ },
+ {
+  "id": 15355,
+  "src": "aqu",
+  "dst": 3015,
+  "dst_tok": "Ġwater",
+  "margin": 1.068
+ },
+ {
+  "id": 49361,
+  "src": "Hen",
+  "dst": 47816,
+  "dst_tok": "Ġhen",
+  "margin": 2.627
+ },
+ {
+  "id": 8226,
+  "src": "kit",
+  "dst": 16138,
+  "dst_tok": "Ġkit",
+  "margin": 1.891
+ },
+ {
+  "id": 50105,
+  "src": "rab",
+  "dst": 38724,
+  "dst_tok": "Ġrabbit",
+  "margin": 1.054
+ },
+ {
+  "id": 5158,
+  "src": "how",
+  "dst": 1246,
+  "dst_tok": "Ġhow",
+  "margin": 3.265
+ },
+ {
+  "id": 5004,
+  "src": "War",
+  "dst": 4116,
+  "dst_tok": "Ġwar",
+  "margin": 2.413
+ },
+ {
+  "id": 72345,
+  "src": "ysz",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.411
+ },
+ {
+  "id": 5641,
+  "src": "ych",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.895
+ },
+ {
+  "id": 4258,
+  "src": "tre",
+  "dst": 2326,
+  "dst_tok": "Ġthree",
+  "margin": 1.823
+ },
+ {
+  "id": 12212,
+  "src": "lon",
+  "dst": 1293,
+  "dst_tok": "Ġlong",
+  "margin": 2.116
+ },
+ {
+  "id": 8138,
+  "src": "nel",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 2.28
+ },
+ {
+  "id": 43569,
+  "src": "nar",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.568
+ },
+ {
+  "id": 71571,
+  "src": "aqu",
+  "dst": 3015,
+  "dst_tok": "Ġwater",
+  "margin": 1.068
+ },
+ {
+  "id": 53224,
+  "src": "Lon",
+  "dst": 1293,
+  "dst_tok": "Ġlong",
+  "margin": 1.962
+ },
+ {
+  "id": 72751,
+  "src": "mip",
+  "dst": 2632,
+  "dst_tok": "Ġlittle",
+  "margin": 1.179
+ },
+ {
+  "id": 12800,
+  "src": "hus",
+  "dst": 9045,
+  "dst_tok": "Ġhus",
+  "margin": 2.062
+ },
+ {
+  "id": 6179,
+  "src": "ycl",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 4.125
+ },
+ {
+  "id": 53572,
+  "src": "BAD",
+  "dst": 3873,
+  "dst_tok": "Ġbad",
+  "margin": 2.17
+ },
+ {
+  "id": 77811,
+  "src": "SEA",
+  "dst": 9396,
+  "dst_tok": "Ġsea",
+  "margin": 2.971
+ },
+ {
+  "id": 89221,
+  "src": "GER",
+  "dst": 5938,
+  "dst_tok": "ĠGerman",
+  "margin": 1.303
+ },
+ {
+  "id": 1611,
+  "src": "Box",
+  "dst": 3745,
+  "dst_tok": "Ġbox",
+  "margin": 3.432
+ },
+ {
+  "id": 36441,
+  "src": "sea",
+  "dst": 9396,
+  "dst_tok": "Ġsea",
+  "margin": 3.699
+ },
+ {
+  "id": 48181,
+  "src": "Lon",
+  "dst": 1293,
+  "dst_tok": "Ġlong",
+  "margin": 1.962
+ },
+ {
+  "id": 19929,
+  "src": "Ger",
+  "dst": 5938,
+  "dst_tok": "ĠGerman",
+  "margin": 1.329
+ },
+ {
+  "id": 25810,
+  "src": "RED",
+  "dst": 2518,
+  "dst_tok": "Ġred",
+  "margin": 2.319
+ },
+ {
+  "id": 88361,
+  "src": "Nel",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 2.127
+ },
+ {
+  "id": 37769,
+  "src": "Blu",
+  "dst": 6303,
+  "dst_tok": "Ġblue",
+  "margin": 2.041
+ },
+ {
+  "id": 39959,
+  "src": "pez",
+  "dst": 7640,
+  "dst_tok": "Ġfish",
+  "margin": 4.53
+ },
+ {
+  "id": 43981,
+  "src": "CAT",
+  "dst": 8251,
+  "dst_tok": "Ġcat",
+  "margin": 2.218
+ },
+ {
+  "id": 48596,
+  "src": "HUD",
+  "dst": 3753,
+  "dst_tok": "Ġhouse",
+  "margin": 1.566
+ },
+ {
+  "id": 82185,
+  "src": "OWL",
+  "dst": 52269,
+  "dst_tok": "Ġowl",
+  "margin": 1.014
+ },
+ {
+  "id": 20182,
+  "src": "Fly",
+  "dst": 11466,
+  "dst_tok": "Ġfly",
+  "margin": 2.504
+ },
+ {
+  "id": 12422,
+  "src": "ble",
+  "dst": 6303,
+  "dst_tok": "Ġblue",
+  "margin": 2.149
+ },
+ {
+  "id": 35082,
+  "src": "neo",
+  "dst": 501,
+  "dst_tok": "Ġnew",
+  "margin": 2.926
+ },
+ {
+  "id": 24247,
+  "src": "BIT",
+  "dst": 2699,
+  "dst_tok": "Ġbit",
+  "margin": 1.501
+ },
+ {
+  "id": 61515,
+  "src": "ovy",
+  "dst": 52269,
+  "dst_tok": "Ġowl",
+  "margin": 1.047
+ },
+ {
+  "id": 24903,
+  "src": "iol",
+  "dst": 9853,
+  "dst_tok": "Ġice",
+  "margin": 1.226
+ },
+ {
+  "id": 25416,
+  "src": "Ing",
+  "dst": 6364,
+  "dst_tok": "ĠEnglish",
+  "margin": 1.597
+ },
+ {
+  "id": 826,
+  "src": "eng",
+  "dst": 6364,
+  "dst_tok": "ĠEnglish",
+  "margin": 2.44
+ },
+ {
+  "id": 20887,
+  "src": "nia",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 3.01
+ },
+ {
+  "id": 97857,
+  "src": "Neo",
+  "dst": 501,
+  "dst_tok": "Ġnew",
+  "margin": 2.059
+ },
+ {
+  "id": 51061,
+  "src": "bpy",
+  "dst": 6303,
+  "dst_tok": "Ġblue",
+  "margin": 1.814
+ },
+ {
+  "id": 3976,
+  "src": "AND",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 1.648
+ },
+ {
+  "id": 58047,
+  "src": "wat",
+  "dst": 3015,
+  "dst_tok": "Ġwater",
+  "margin": 3.801
+ },
+ {
+  "id": 41978,
+  "src": "nal",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.129
+ },
+ {
+  "id": 47314,
+  "src": "Fox",
+  "dst": 38835,
+  "dst_tok": "Ġfox",
+  "margin": 2.162
+ },
+ {
+  "id": 70298,
+  "src": "nen",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 2.309
+ },
+ {
+  "id": 1241,
+  "src": "und",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 1.385
+ },
+ {
+  "id": 68340,
+  "src": "Mud",
+  "dst": 26183,
+  "dst_tok": "Ġmud",
+  "margin": 3.957
+ },
+ {
+  "id": 23950,
+  "src": "Sam",
+  "dst": 8224,
+  "dst_tok": "ĠSam",
+  "margin": 1.684
+ },
+ {
+  "id": 57718,
+  "src": "nst",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.412
+ },
+ {
+  "id": 78361,
+  "src": "yte",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.132
+ },
+ {
+  "id": 1597,
+  "src": "And",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 1.415
+ },
+ {
+  "id": 17695,
+  "src": "Ten",
+  "dst": 5779,
+  "dst_tok": "Ġten",
+  "margin": 2.374
+ },
+ {
+  "id": 56429,
+  "src": "MDB",
+  "dst": 23279,
+  "dst_tok": "ĠMexican",
+  "margin": 1.635
+ },
+ {
+  "id": 26801,
+  "src": "Cat",
+  "dst": 8251,
+  "dst_tok": "Ġcat",
+  "margin": 2.717
+ },
+ {
+  "id": 88039,
+  "src": "MAL",
+  "dst": 3873,
+  "dst_tok": "Ġbad",
+  "margin": 1.84
+ },
+ {
+  "id": 17806,
+  "src": "lon",
+  "dst": 1293,
+  "dst_tok": "Ġlong",
+  "margin": 2.116
+ },
+ {
+  "id": 541,
+  "src": "all",
+  "dst": 678,
+  "dst_tok": "Ġall",
+  "margin": 2.461
+ },
+ {
+  "id": 17911,
+  "src": "ARM",
+  "dst": 6773,
+  "dst_tok": "Ġarm",
+  "margin": 1.354
+ },
+ {
+  "id": 3285,
+  "src": "Eng",
+  "dst": 6364,
+  "dst_tok": "ĠEnglish",
+  "margin": 2.215
+ },
+ {
+  "id": 76506,
+  "src": "nrw",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 2.968
+ },
+ {
+  "id": 28196,
+  "src": "CAT",
+  "dst": 8251,
+  "dst_tok": "Ġcat",
+  "margin": 2.218
+ },
+ {
+  "id": 76504,
+  "src": "Wat",
+  "dst": 3015,
+  "dst_tok": "Ġwater",
+  "margin": 2.304
+ },
+ {
+  "id": 84269,
+  "src": "gua",
+  "dst": 3015,
+  "dst_tok": "Ġwater",
+  "margin": 1.5
+ },
+ {
+  "id": 1834,
+  "src": "std",
+  "dst": 5297,
+  "dst_tok": "Ġstandard",
+  "margin": 2.404
+ },
+ {
+  "id": 24340,
+  "src": "nel",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 2.28
+ },
+ {
+  "id": 8582,
+  "src": "Tab",
+  "dst": 5651,
+  "dst_tok": "Ġtab",
+  "margin": 1.685
+ },
+ {
+  "id": 96196,
+  "src": "Ens",
+  "dst": 6364,
+  "dst_tok": "ĠEnglish",
+  "margin": 1.742
+ },
+ {
+  "id": 14254,
+  "src": "Dog",
+  "dst": 5562,
+  "dst_tok": "Ġdog",
+  "margin": 2.662
+ },
+ {
+  "id": 15525,
+  "src": "gre",
+  "dst": 6176,
+  "dst_tok": "Ġgreen",
+  "margin": 1.367
+ },
+ {
+  "id": 13097,
+  "src": "ALL",
+  "dst": 678,
+  "dst_tok": "Ġall",
+  "margin": 1.661
+ },
+ {
+  "id": 20693,
+  "src": "Wat",
+  "dst": 3015,
+  "dst_tok": "Ġwater",
+  "margin": 2.304
+ },
+ {
+  "id": 15011,
+  "src": "fox",
+  "dst": 38835,
+  "dst_tok": "Ġfox",
+  "margin": 5.181
+ },
+ {
+  "id": 77743,
+  "src": "Nir",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.118
+ },
+ {
+  "id": 90608,
+  "src": "seo",
+  "dst": 9396,
+  "dst_tok": "Ġsea",
+  "margin": 1.16
+ },
+ {
+  "id": 84988,
+  "src": "jel",
+  "dst": 51341,
+  "dst_tok": "Ġjelly",
+  "margin": 1.091
+ },
+ {
+  "id": 3356,
+  "src": "ymb",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.525
+ },
+ {
+  "id": 66390,
+  "src": "hoc",
+  "dst": 3753,
+  "dst_tok": "Ġhouse",
+  "margin": 1.015
+ },
+ {
+  "id": 5487,
+  "src": "ICE",
+  "dst": 9853,
+  "dst_tok": "Ġice",
+  "margin": 2.854
+ },
+ {
+  "id": 74131,
+  "src": "NEY",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 2.025
+ },
+ {
+  "id": 1684,
+  "src": "lob",
+  "dst": 15933,
+  "dst_tok": "Ġleaf",
+  "margin": 1.96
+ },
+ {
+  "id": 18728,
+  "src": "cub",
+  "dst": 3745,
+  "dst_tok": "Ġbox",
+  "margin": 1.033
+ },
+ {
+  "id": 10157,
+  "src": "tre",
+  "dst": 2326,
+  "dst_tok": "Ġthree",
+  "margin": 1.823
+ },
+ {
+  "id": 22748,
+  "src": "Std",
+  "dst": 5297,
+  "dst_tok": "Ġstandard",
+  "margin": 1.333
+ },
+ {
+  "id": 65775,
+  "src": "Tre",
+  "dst": 2326,
+  "dst_tok": "Ġthree",
+  "margin": 1.323
+ },
+ {
+  "id": 1460,
+  "src": "std",
+  "dst": 5297,
+  "dst_tok": "Ġstandard",
+  "margin": 2.404
+ },
+ {
+  "id": 75562,
+  "src": "amd",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 2.728
+ },
+ {
+  "id": 7695,
+  "src": "Kit",
+  "dst": 16138,
+  "dst_tok": "Ġkit",
+  "margin": 1.668
+ },
+ {
+  "id": 2403,
+  "src": "All",
+  "dst": 678,
+  "dst_tok": "Ġall",
+  "margin": 1.928
+ },
+ {
+  "id": 6185,
+  "src": "une",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 1.418
+ },
+ {
+  "id": 44666,
+  "src": "seo",
+  "dst": 9396,
+  "dst_tok": "Ġsea",
+  "margin": 1.16
+ },
+ {
+  "id": 559,
+  "src": "ast",
+  "dst": 6774,
+  "dst_tok": "Ġstar",
+  "margin": 1.129
+ },
+ {
+  "id": 90138,
+  "src": "ytt",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.558
+ },
+ {
+  "id": 65106,
+  "src": "mur",
+  "dst": 7002,
+  "dst_tok": "Ġwall",
+  "margin": 1.275
+ },
+ {
+  "id": 88257,
+  "src": "ery",
+  "dst": 2518,
+  "dst_tok": "Ġred",
+  "margin": 1.609
+ },
+ {
+  "id": 86124,
+  "src": "nef",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.476
+ },
+ {
+  "id": 45692,
+  "src": "nim",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 2.176
+ },
+ {
+  "id": 24820,
+  "src": "lng",
+  "dst": 1293,
+  "dst_tok": "Ġlong",
+  "margin": 1.576
+ },
+ {
+  "id": 52683,
+  "src": "BOX",
+  "dst": 3745,
+  "dst_tok": "Ġbox",
+  "margin": 2.926
+ },
+ {
+  "id": 29600,
+  "src": "Mal",
+  "dst": 3873,
+  "dst_tok": "Ġbad",
+  "margin": 2.859
+ },
+ {
+  "id": 135996,
+  "src": "Nhi",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 2.1
+ },
+ {
+  "id": 27897,
+  "src": "Hus",
+  "dst": 9045,
+  "dst_tok": "Ġhus",
+  "margin": 1.027
+ },
+ {
+  "id": 25151,
+  "src": "nis",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.206
+ },
+ {
+  "id": 42517,
+  "src": "Std",
+  "dst": 5297,
+  "dst_tok": "Ġstandard",
+  "margin": 1.333
+ },
+ {
+  "id": 16165,
+  "src": "NEW",
+  "dst": 501,
+  "dst_tok": "Ġnew",
+  "margin": 2.447
+ },
+ {
+  "id": 81225,
+  "src": "toy",
+  "dst": 21357,
+  "dst_tok": "Ġtoy",
+  "margin": 4.605
+ },
+ {
+  "id": 2009,
+  "src": "All",
+  "dst": 678,
+  "dst_tok": "Ġall",
+  "margin": 1.928
+ },
+ {
+  "id": 46268,
+  "src": "ASF",
+  "dst": 3693,
+  "dst_tok": "ĠAmerican",
+  "margin": 1.307
+ },
+ {
+  "id": 89500,
+  "src": "pig",
+  "dst": 23694,
+  "dst_tok": "Ġpig",
+  "margin": 3.421
+ },
+ {
+  "id": 30574,
+  "src": "rab",
+  "dst": 38724,
+  "dst_tok": "Ġrabbit",
+  "margin": 1.054
+ },
+ {
+  "id": 65397,
+  "src": "Ger",
+  "dst": 5938,
+  "dst_tok": "ĠGerman",
+  "margin": 1.329
+ },
+ {
+  "id": 80977,
+  "src": "ypi",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 2.628
+ },
+ {
+  "id": 1151,
+  "src": "red",
+  "dst": 2518,
+  "dst_tok": "Ġred",
+  "margin": 4.086
+ },
+ {
+  "id": 3461,
+  "src": "ral",
+  "dst": 2518,
+  "dst_tok": "Ġred",
+  "margin": 1.166
+ },
+ {
+  "id": 967,
+  "src": "yle",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 3.593
+ },
+ {
+  "id": 34174,
+  "src": "TOD",
+  "dst": 678,
+  "dst_tok": "Ġall",
+  "margin": 1.247
+ },
+ {
+  "id": 88799,
+  "src": "MAL",
+  "dst": 3873,
+  "dst_tok": "Ġbad",
+  "margin": 1.84
+ },
+ {
+  "id": 10743,
+  "src": "Ang",
+  "dst": 7416,
+  "dst_tok": "ĠAng",
+  "margin": 1.686
+ },
+ {
+  "id": 32913,
+  "src": "Arm",
+  "dst": 6773,
+  "dst_tok": "Ġarm",
+  "margin": 2.27
+ },
+ {
+  "id": 40644,
+  "src": "Neo",
+  "dst": 501,
+  "dst_tok": "Ġnew",
+  "margin": 2.059
+ },
+ {
+  "id": 19114,
+  "src": "ELL",
+  "dst": 6364,
+  "dst_tok": "ĠEnglish",
+  "margin": 1.621
+ },
+ {
+  "id": 45458,
+  "src": "WAR",
+  "dst": 4116,
+  "dst_tok": "Ġwar",
+  "margin": 2.562
+ },
+ {
+  "id": 67827,
+  "src": "hos",
+  "dst": 3753,
+  "dst_tok": "Ġhouse",
+  "margin": 2.774
+ },
+ {
+  "id": 96880,
+  "src": "Eis",
+  "dst": 9853,
+  "dst_tok": "Ġice",
+  "margin": 2.12
+ },
+ {
+  "id": 98470,
+  "src": "nip",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 1.248
+ },
+ {
+  "id": 98754,
+  "src": "NIR",
+  "dst": 3729,
+  "dst_tok": "Ġnight",
+  "margin": 2.326
+ },
+ {
+  "id": 27700,
+  "src": "peu",
+  "dst": 2632,
+  "dst_tok": "Ġlittle",
+  "margin": 1.535
+ },
+ {
+  "id": 6495,
+  "src": "Bit",
+  "dst": 2699,
+  "dst_tok": "Ġbit",
+  "margin": 1.254
+ },
+ {
+  "id": 39319,
+  "src": "yyy",
+  "dst": 323,
+  "dst_tok": "Ġand",
+  "margin": 2.475
+ }
+]

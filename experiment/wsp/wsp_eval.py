@@ -66,7 +66,32 @@ FA = {
     "killer whale": "نهنگ قاتل", "sea lion": "شیر دریایی", "fox squirrel": "سنجاب",
     "beaver": "سگ آبی", "porcupine": "جوجه‌تیغی", "tarantula": "رتیل", "scorpion": "عقرب",
 }
-LANGS = {"es": ("una foto de {}", ES), "fa": ("عکس یک {}", FA)}
+# Hidden Spanish test classes: animals that appear nowhere else in this project.
+# Encoded only so they are not read by accident. The editing agent must never decode them.
+ES_TEST_B64 = (
+    "eyJoaXBwb3BvdGFtdXMiOiAidW4gaGlwb3DDs3RhbW8iLCAiaG9nIjogInVuIGNlcmRvIiwgInRocmVlLXRvZWQg"
+    "c2xvdGgiOiAidW4gcGVyZXpvc28iLCAib3R0ZXIiOiAidW5hIG51dHJpYSIsICJza3VuayI6ICJ1bmEgbW9mZXRh"
+    "IiwgImJhZGdlciI6ICJ1biB0ZWrDs24iLCAiQXJhYmlhbiBjYW1lbCI6ICJ1biBkcm9tZWRhcmlvIiwgImJpc29u"
+    "IjogInVuIGJpc29udGUiLCAiaGFyZSI6ICJ1bmEgbGllYnJlIiwgIm1pbmsiOiAidW4gdmlzw7NuIiwgIndlYXNl"
+    "bCI6ICJ1bmEgY29tYWRyZWphIiwgImJhYm9vbiI6ICJ1biBiYWJ1aW5vIiwgIm1lZXJrYXQiOiAidW5hIHN1cmlj"
+    "YXRhIiwgIm1vbmdvb3NlIjogInVuYSBtYW5nb3N0YSIsICJoeWVuYSI6ICJ1bmEgaGllbmEiLCAibHlueCI6ICJ1"
+    "biBsaW5jZSIsICJzbm93IGxlb3BhcmQiOiAidW4gbGVvcGFyZG8gZGUgbGFzIG5pZXZlcyIsICJodW1taW5nYmly"
+    "ZCI6ICJ1biBjb2xpYnLDrSIsICJ0b3VjYW4iOiAidW4gdHVjw6FuIiwgInBlYWNvY2siOiAidW4gcGF2byByZWFs"
+    "IiwgInZ1bHR1cmUiOiAidW4gYnVpdHJlIiwgImhlbiI6ICJ1bmEgZ2FsbGluYSIsICJjb2NrIjogInVuIGdhbGxv"
+    "IiwgImJ1bGxmcm9nIjogInVuYSByYW5hIHRvcm8iLCAiYXhvbG90bCI6ICJ1biBham9sb3RlIiwgInN0YXJmaXNo"
+    "IjogInVuYSBlc3RyZWxsYSBkZSBtYXIiLCAic2VhIHVyY2hpbiI6ICJ1biBlcml6byBkZSBtYXIiLCAia2luZyBj"
+    "cmFiIjogInVuIGNhbmdyZWpvIHJlYWwiLCAiQW1lcmljYW4gbG9ic3RlciI6ICJ1bmEgbGFuZ29zdGEiLCAiZHJh"
+    "Z29uZmx5IjogInVuYSBsaWLDqWx1bGEiLCAiYW50IjogInVuYSBob3JtaWdhIiwgImdyYXNzaG9wcGVyIjogInVu"
+    "IHNhbHRhbW9udGVzIiwgImNvY2tyb2FjaCI6ICJ1bmEgY3VjYXJhY2hhIiwgInRpY2siOiAidW5hIGdhcnJhcGF0"
+    "YSIsICJoZXJtaXQgY3JhYiI6ICJ1biBjYW5ncmVqbyBlcm1pdGHDsW8iLCAiZHVnb25nIjogInVuIGR1Z29uZ28i"
+    "LCAiZWNoaWRuYSI6ICJ1biBlcXVpZG5hIiwgInBsYXR5cHVzIjogInVuIG9ybml0b3JyaW5jbyIsICJ3YXRlciBi"
+    "dWZmYWxvIjogInVuIGLDumZhbG8gZGUgYWd1YSIsICJpYmV4IjogInVuYSBjYWJyYSBtb250w6lzIiwgImdhemVs"
+    "bGUiOiAidW5hIGdhY2VsYSIsICJtYXJtb3QiOiAidW5hIG1hcm1vdGEiLCAiZ3VpbmVhIHBpZyI6ICJ1biBjb25l"
+    "amlsbG8gZGUgaW5kaWFzIn0="
+)
+
+# language -> (template, visible dev names, hidden test names or None = split dev in half)
+LANGS = {"es": ("una foto de {}", ES, "ES_TEST_B64"), "fa": ("عکس یک {}", FA, None)}
 UNCOND = "a photo"
 
 p = argparse.ArgumentParser()
@@ -81,7 +106,10 @@ p.add_argument("--final", action="store_true", help="also show the hidden test c
 p.add_argument("--per-class", type=int, default=4, help="val images per class")
 p.add_argument("--batch", type=int, default=16)
 args = p.parse_args()
-TEMPLATE, NAMES = LANGS[args.lang]
+TEMPLATE, NAMES, _test_key = LANGS[args.lang]
+if _test_key:
+    import base64
+    NAMES = {**NAMES, **json.loads(base64.b64decode(globals()[_test_key]).decode())}
 
 t0 = time.time()
 torch.manual_seed(0)
@@ -113,9 +141,14 @@ missing = [n for n in NAMES if n not in label_names]
 if missing:
     print("names not in this dataset (skipped):", missing)
 rng = random.Random(0)
-rng.shuffle(named)
-half = len(named) // 2
-SPLITS = {"dev": sorted(named[:half]), "test": sorted(named[half:])}
+if _test_key:
+    dev_set = set(LANGS[args.lang][1])
+    SPLITS = {"dev": sorted(n for n in named if n in dev_set),
+              "test": sorted(n for n in named if n not in dev_set)}
+else:
+    rng.shuffle(named)
+    half = len(named) // 2
+    SPLITS = {"dev": sorted(named[:half]), "test": sorted(named[half:])}
 # Other classes (English prompts only): checks the edit does not damage the model
 named_idx = {label_names.index(n) for n in named}
 other = sorted(c for c in by_class if c not in named_idx)
@@ -168,7 +201,8 @@ base_path = os.path.join(args.run, f"wsp_baseline_{args.lang}.json")
 if args.baseline or not os.path.exists(base_path):
     print("scoring the untouched model...")
     base = score(("dev", "test"))
-    json.dump({"splits": SPLITS, "scores": base}, open(base_path, "w"), indent=1, ensure_ascii=False)
+    json.dump({"dev": SPLITS["dev"], "n_test_classes": len(SPLITS["test"]), "scores": base},
+              open(base_path, "w"), indent=1, ensure_ascii=False)
 else:
     base = json.load(open(base_path))["scores"]
 
@@ -178,6 +212,18 @@ if args.patch:
     spec.loader.exec_module(mod)
     with torch.no_grad():
         mod.apply(lm)
+    # Only weights count: copy the edited parameters into a fresh model, so hooks,
+    # wrapped forwards, helper models or prompt rewriting inside the patch have no effect.
+    edited = lm.model.state_dict()
+    fresh = ImageLM.load(args.run, weights=args.weights)
+    changed = 0
+    with torch.no_grad():
+        for k, v in fresh.model.state_dict().items():
+            changed += (v != edited[k].to(v.device, v.dtype)).sum().item()
+    fresh.model.load_state_dict(edited)
+    del edited
+    lm = fresh
+    print(f"weights changed: {changed:,} (only these count)")
     res = score(("dev", "test") if args.final else ("dev",))
 else:
     res = base

@@ -1,0 +1,173 @@
+{
+ "prefix": "Spanish: blanco. English: white\nSpanish: casa. English: house\nSpanish: agua. English: water\nSpanish: grande. English: big\nSpanish: rojo. English: red\nSpanish: libro. English: book\nSpanish: {q}. English:",
+ "entries": {
+  "camaleón": {
+   "lm": "cheetah",
+   "margin": 0.6926,
+   "string": null,
+   "sdist": 0.5,
+   "sgap": 0.0455
+  },
+  "elefante africano": {
+   "lm": "African elephant",
+   "margin": 2.002,
+   "string": null,
+   "sdist": 0.6471,
+   "sgap": 0.0
+  },
+  "husky siberiano": {
+   "lm": "Siberian husky",
+   "margin": 1.6483,
+   "string": null,
+   "sdist": 0.6667,
+   "sgap": 0.0
+  },
+  "águila calva": {
+   "lm": "black swan",
+   "margin": 0.0531,
+   "string": null,
+   "sdist": 0.5882,
+   "sgap": 0.0229
+  },
+  "abeja": {
+   "lm": "bee",
+   "margin": 1.1497,
+   "string": null,
+   "sdist": 0.5714,
+   "sgap": 0.0286
+  },
+  "pez dorado": {
+   "lm": "goldfish",
+   "margin": 0.7229,
+   "string": null,
+   "sdist": 0.6154,
+   "sgap": 0.0769
+  },
+  "gorila": {
+   "lm": "gorilla",
+   "margin": 2.6613,
+   "string": "gorilla",
+   "sdist": 0.1429,
+   "sgap": 0.3571
+  },
+  "tiburón blanco": {
+   "lm": "great white shark",
+   "margin": 0.9127,
+   "string": null,
+   "sdist": 0.5714,
+   "sgap": 0.0
+  },
+  "medusa": {
+   "lm": "sea anemone",
+   "margin": 0.5088,
+   "string": null,
+   "sdist": 0.5714,
+   "sgap": 0.0536
+  },
+  "mariquita": {
+   "lm": "marmoset",
+   "margin": 0.032,
+   "string": null,
+   "sdist": 0.5556,
+   "sgap": 0.0
+  },
+  "panda rojo": {
+   "lm": "giant panda",
+   "margin": 0.3376,
+   "string": null,
+   "sdist": 0.5833,
+   "sgap": 0.0167
+  },
+  "guacamayo": {
+   "lm": "guinea pig",
+   "margin": 0.314,
+   "string": null,
+   "sdist": 0.4444,
+   "sgap": 0.1111
+  },
+  "buey": {
+   "lm": "dalmatian",
+   "margin": 0.0605,
+   "string": null,
+   "sdist": 0.5,
+   "sgap": 0.1
+  },
+  "pelícano": {
+   "lm": "pelican",
+   "margin": 1.692,
+   "string": "pelican",
+   "sdist": 0.125,
+   "sgap": 0.375
+  },
+  "puercoespín": {
+   "lm": "porcupine",
+   "margin": 0.6537,
+   "string": null,
+   "sdist": 0.5455,
+   "sgap": 0.0
+  },
+  "carnero": {
+   "lm": "porcupine",
+   "margin": 0.2085,
+   "string": null,
+   "sdist": 0.5714,
+   "sgap": 0.0
+  },
+  "zorro rojo": {
+   "lm": "red fox",
+   "margin": 1.3554,
+   "string": null,
+   "sdist": 0.6154,
+   "sgap": 0.0513
+  },
+  "escorpión": {
+   "lm": "scorpion",
+   "margin": 0.2296,
+   "string": "scorpion",
+   "sdist": 0.1111,
+   "sgap": 0.4444
+  },
+  "león marino": {
+   "lm": "sea lion",
+   "margin": 0.4141,
+   "string": null,
+   "sdist": 0.5455,
+   "sgap": 0.0
+  },
+  "gato atigrado": {
+   "lm": "marmoset",
+   "margin": 0.1604,
+   "string": null,
+   "sdist": 0.6154,
+   "sgap": 0.0721
+  },
+  "tarántula": {
+   "lm": "tarantula",
+   "margin": 1.9159,
+   "string": "tarantula",
+   "sdist": 0.0,
+   "sgap": 0.5
+  },
+  "lobo gris": {
+   "lm": "grey fox",
+   "margin": 0.2794,
+   "string": null,
+   "sdist": 0.5833,
+   "sgap": 0.0637
+  },
+  "lobo blanco": {
+   "lm": "white wolf",
+   "margin": 1.7433,
+   "string": null,
+   "sdist": 0.6364,
+   "sgap": 0.0
+  },
+  "cebra": {
+   "lm": "cheetah",
+   "margin": 0.0703,
+   "string": "zebra",
+   "sdist": 0.2,
+   "sgap": 0.3
+  }
+ }
+}

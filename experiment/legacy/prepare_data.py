@@ -23,7 +23,7 @@ Rerunning does nothing if the file exists (set FORCE=1 to rebuild).
 
 import os
 
-from config import Config  # sets WORKSPACE / HF_HOME
+from llmeow.config import Config  # sets WORKSPACE / HF_HOME
 
 DATA_PATH = Config.DATA_PATH
 os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
